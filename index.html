@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <style>
     :root {
       --em: #14634F; --mint: #16A67F; --ms: #E9F7F3; --mb: #BCE7DA;
@@ -24,67 +25,71 @@
 
     .bar {
       position: sticky; top: 0; z-index: 50; background: #0F1419; color: #fff;
-      padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 10px; box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+      padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,0.22);
     }
-    .bg { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .seg { display: inline-flex; background: #1D242C; border-radius: 9px; padding: 3px; border: 1px solid #2D3744; }
     .seg button {
       border: 0; background: transparent; color: #CBD5E1; font-family: inherit;
-      font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 6px; cursor: pointer;
+      font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; cursor: pointer;
     }
     .seg button.on { background: #16A67F; color: #fff; }
     .btnp {
       border: 0; background: linear-gradient(135deg, #22C49A, #14634F); color: #fff;
-      font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 16px;
-      border-radius: 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 15px;
+      border-radius: 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
       box-shadow: 0 2px 10px rgba(22,166,127,0.35);
+    }
+    .btnp:disabled { opacity: 0.65; cursor: wait; }
+    .btns {
+      border: 1px solid #334155; background: #1E293B; color: #E2E8F0;
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 8px 12px;
+      border-radius: 9px; cursor: pointer;
     }
 
     .wrap { padding: 18px 12px 44px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
     .sheet {
-      width: 210mm; min-height: 297mm; background: #fff;
+      width: 210mm; min-height: 296mm; background: #fff;
       box-shadow: 0 12px 38px rgba(15,23,42,0.14); border-radius: 6px;
-      padding: 10mm 11mm 9mm; display: flex; flex-direction: column; overflow: hidden;
+      padding: 10mm 11mm 9mm; display: block; position: relative;
     }
     .hdr {
-      flex-shrink: 0; background: linear-gradient(135deg, #F4FBF8 0%, #fff 68%, #F2F7FA 100%);
+      background: linear-gradient(135deg, #F4FBF8 0%, #fff 68%, #F2F7FA 100%);
       border: 1px solid var(--mb); border-top: 4px solid var(--em); border-radius: 11px;
-      padding: 10px 14px; margin-bottom: 8px; position: relative; overflow: hidden;
+      padding: 10px 14px; margin-bottom: 8px; position: relative;
     }
-    .hdr::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(20,99,79,0.06) 1px, transparent 1px);
-      background-size: 14px 14px;
-    }
-    .htop { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .htop { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 9px; }
     .bdiv { width: 1px; height: 34px; background: #D0DDE6; }
     .htitle h1 { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.25; }
     .htitle p { margin: 2px 0 0; font-size: 10.5px; color: var(--em); font-weight: 600; }
     .hbadge { text-align: end; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
     .pill { background: var(--em); color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
-    .meta {
-      position: relative; z-index: 1; margin-top: 8px; padding-top: 7px;
-      border-top: 1px dashed #CBE0DA; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    }
-    .mk { font-size: 9.5px; color: var(--mu); font-weight: 600; display: block; }
-    .mv { font-size: 11px; font-weight: 700; }
 
-    .sh { display: flex; align-items: center; justify-content: space-between; margin: 7px 0 5px; flex-shrink: 0; }
+    .patient-banner {
+      margin-top: 8px; padding: 7px 10px; border-radius: 8px;
+      background: #FFFFFF; border: 1px solid var(--mb);
+      display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 8px;
+    }
+    .mk { font-size: 9.2px; color: var(--mu); font-weight: 600; display: block; }
+    .mv { font-size: 11px; font-weight: 700; color: var(--ink); }
+    .mv-pat { font-size: 12px; font-weight: 800; color: var(--em); }
+
+    .sh { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 5px; }
     .st { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin: 0; }
     .sbar { width: 4px; height: 14px; border-radius: 4px; background: var(--mint); display: inline-block; }
     .stag { font-size: 9.5px; color: var(--mu); font-weight: 600; background: var(--sf); border: 1px solid var(--ln); padding: 2px 8px; border-radius: 999px; }
 
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 8px; flex-shrink: 0; }
-    .kpi { border: 1px solid var(--ln); border-radius: 9px; padding: 8px 10px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 8px; }
+    .kpi { border: 1px solid var(--ln); border-radius: 9px; padding: 8px 10px; break-inside: avoid; }
     .kt { display: flex; justify-content: space-between; font-size: 10px; color: var(--mu); font-weight: 600; }
     .kv { font-family: var(--fe); font-size: 20px; font-weight: 800; margin: 2px 0; line-height: 1.1; direction: ltr; text-align: start; }
     html[dir="rtl"] .kv { text-align: right; }
     .ku { font-size: 10.5px; font-weight: 600; color: var(--mu); }
     .kf { font-size: 10px; color: var(--i2); font-weight: 600; }
 
-    .card { border: 1px solid var(--ln); border-radius: 9px; padding: 8px 11px; margin-bottom: 8px; flex-shrink: 0; }
+    .card { border: 1px solid var(--ln); border-radius: 9px; padding: 8px 11px; margin-bottom: 8px; break-inside: avoid; }
     .tbar { height: 20px; border-radius: 7px; overflow: hidden; display: flex; background: #EDF2F7; margin: 5px 0 7px; }
     .tseg { display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--fe); font-size: 9.5px; font-weight: 700; }
     .tleg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
@@ -93,14 +98,14 @@
     .tir { font-family: var(--fe); font-size: 9px; color: var(--mu); display: block; direction: ltr; }
     .tig { font-size: 8.5px; color: #7A8699; display: block; }
 
-    .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin-bottom: 8px; flex-shrink: 0; }
+    .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin-bottom: 8px; }
     .aleg { display: flex; gap: 10px; font-size: 9px; color: #475569; margin-bottom: 3px; }
     .trow { display: grid; grid-template-columns: 76px 1fr 44px; align-items: center; gap: 7px; margin-bottom: 7px; }
     .ttr { height: 12px; background: #EEF2F6; border-radius: 999px; overflow: hidden; display: flex; }
     .peak { margin-top: 6px; padding: 5px 9px; border-radius: 7px; font-size: 10.5px; font-weight: 700; display: flex; justify-content: space-between; }
 
-    .insg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; flex-shrink: 0; }
-    .ins { border-radius: 8px; padding: 6px 10px; border: 1px solid var(--ln); border-inline-start-width: 4px; }
+    .insg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .ins { border-radius: 8px; padding: 6px 10px; border: 1px solid var(--ln); border-inline-start-width: 4px; break-inside: avoid; }
     .ins.shigh { background: var(--lb); border-color: #F5C7CF; border-inline-start-color: var(--lo); }
     .ins.smed  { background: var(--hb); border-color: #F3DEB0; border-inline-start-color: var(--hi); }
     .ins.sok   { background: var(--ib); border-color: var(--mb); border-inline-start-color: var(--em); }
@@ -111,8 +116,8 @@
     .sok .ibadge { background: var(--em); } .sinfo .ibadge { background: #3B82F6; }
     .ibody { margin: 0; font-size: 10.5px; color: var(--i2); line-height: 1.45; }
 
-    .rhdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px; margin-bottom: 9px; border-bottom: 2px solid var(--em); flex-shrink: 0; }
-    .dgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 10px; flex-shrink: 0; }
+    .rhdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px; margin-bottom: 9px; border-bottom: 2px solid var(--em); }
+    .dgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 10px; }
     .dcard { border: 1px solid var(--ln); border-radius: 8px; padding: 6px 4px; text-align: center; background: var(--sf); }
     table.et { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 10px; }
     table.et th { background: #F1F6F5; color: var(--em); font-weight: 700; text-align: start; padding: 6px 7px; border-top: 1px solid var(--mb); border-bottom: 1.5px solid var(--mb); }
@@ -122,30 +127,51 @@
     .tpvl { background: #FDE8EC; color: var(--vl); } .tpl { background: var(--lb); color: var(--lo); }
     .tph  { background: var(--hb); color: #9A6507; } .tpvh { background: #FDF3EB; color: var(--vh); }
 
-    .dbox { border: 1px dashed #B9C8D4; background: #FAFCFD; border-radius: 9px; padding: 8px 11px; margin-bottom: 8px; flex-shrink: 0; }
+    .dbox { border: 1px dashed #B9C8D4; background: #FAFCFD; border-radius: 9px; padding: 8px 11px; margin-bottom: 10px; break-inside: avoid; }
     .dline { height: 18px; border-bottom: 1px solid #E2E8F0; }
-    .disc { margin-top: auto; flex-shrink: 0; background: #F6F8FA; border: 1px solid #D5DEE7; border-inline-start: 4px solid #475569; border-radius: 8px; padding: 7px 10px; }
+    .disc { background: #F6F8FA; border: 1px solid #D5DEE7; border-inline-start: 4px solid #475569; border-radius: 8px; padding: 7px 10px; margin-top: 8px; break-inside: avoid; }
     .disc h4 { margin: 0 0 2px; font-size: 10px; color: #1E293B; }
     .disc p { margin: 0; font-size: 9.3px; color: #475569; line-height: 1.45; }
-    .foot { margin-top: 5px; display: flex; justify-content: space-between; font-size: 9px; color: #8492A6; flex-shrink: 0; }
+    .foot { margin-top: 6px; display: flex; justify-content: space-between; font-size: 9px; color: #8492A6; }
+
+    /* Force A4 desktop proportions while exporting PDF via html2pdf on mobile */
+    body.pdf-export .wrap { padding: 0 !important; gap: 0 !important; width: 210mm !important; }
+    body.pdf-export .sheet {
+      width: 210mm !important; min-height: 295mm !important; padding: 9mm 10mm !important;
+      box-shadow: none !important; border-radius: 0 !important;
+    }
+    body.pdf-export .kpis, body.pdf-export .patient-banner { grid-template-columns: repeat(4, 1fr) !important; }
+    body.pdf-export .patient-banner { grid-template-columns: 1.35fr 1fr 1fr 1fr !important; }
+    body.pdf-export .cols { grid-template-columns: 1.25fr 1fr !important; }
+    body.pdf-export .dgrid { grid-template-columns: repeat(7, 1fr) !important; }
+    body.pdf-export .tleg { grid-template-columns: repeat(5, 1fr) !important; }
 
     @media (max-width: 820px) {
       .sheet { width: 100%; min-height: auto; padding: 13px; }
-      .kpis, .meta { grid-template-columns: repeat(2, 1fr); }
+      .kpis, .patient-banner { grid-template-columns: repeat(2, 1fr); }
       .cols { grid-template-columns: 1fr; }
       .dgrid { grid-template-columns: repeat(4, 1fr); }
       .tleg { grid-template-columns: repeat(3, 1fr); }
     }
-    @page { size: A4 portrait; margin: 0; }
+
+    /* iOS Safari-safe @media print (NEVER flex + overflow:hidden on root sheet!) */
+    @page { size: A4 portrait; margin: 6mm; }
     @media print {
-      body { background: #fff; }
+      html, body { background: #fff !important; width: 100% !important; height: auto !important; overflow: visible !important; }
       .bar { display: none !important; }
-      .wrap { padding: 0; gap: 0; }
+      .wrap { display: block !important; padding: 0 !important; margin: 0 !important; }
       .sheet {
-        width: 210mm; height: 297mm; min-height: 297mm; margin: 0;
-        box-shadow: none; border-radius: 0; page-break-after: always; break-after: page;
+        display: block !important; width: 100% !important; min-height: 0 !important; height: auto !important;
+        padding: 4mm 5mm !important; margin: 0 !important; box-shadow: none !important;
+        border-radius: 0 !important; overflow: visible !important;
+        page-break-after: always; break-after: page;
       }
       .sheet:last-child { page-break-after: auto; break-after: auto; }
+      .kpis { grid-template-columns: repeat(4, 1fr) !important; }
+      .patient-banner { grid-template-columns: 1.35fr 1fr 1fr 1fr !important; }
+      .cols { grid-template-columns: 1.25fr 1fr !important; }
+      .dgrid { grid-template-columns: repeat(7, 1fr) !important; }
+      .tleg { grid-template-columns: repeat(5, 1fr) !important; }
     }
   </style>
 </head>
@@ -161,7 +187,10 @@
         <button id="bMm" onclick="setU('mmol')">mmol/L</button>
       </div>
     </div>
-    <button class="btnp" onclick="window.print()" id="bPr">طباعة / حفظ كـ PDF</button>
+    <div class="bg">
+      <button class="btnp" onclick="downloadPdf()" id="bPdf">حفظ / مشاركة PDF</button>
+      <button class="btns" onclick="window.print()" id="bPr">طباعة</button>
+    </div>
   </div>
 
   <div class="wrap" id="root"></div>
@@ -176,10 +205,10 @@
     const P_EN  = ["Night","Morning","Afternoon","Evening"];
     const P_HR  = ["12–6a","6–12p","12–6p","6–12a"];
 
-    // Compact Zero-Knowledge Hash Decoder (v1|...)
-    // Format:
-    // v1|lang(a/e)|unit(m/l)|daysWin|tLow|tHigh|totalPts|hours|covPct|avgMg|gmi10|cvPct|minMg|maxMg|vLow|low|in|high|vHigh|lowEp|highEp
-    // |pLow(4)|pHigh(4)|agpMed(12)|agpIqr(12)|days(w.d.m.tir.avg.l.h;...)|episodes(w.d.m.hhmm.mg.dur.low.p;...)|range|gen|src
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
     function decodeHash(hashStr) {
       const raw = decodeURIComponent((hashStr || '').replace(/^#/, '').trim());
       if (!raw.startsWith('v1|')) return null;
@@ -215,6 +244,7 @@
 
       const srcCode = p[29] || 'L';
       const source = srcCode === 'L' ? 'LibreLinkUp CGM' : srcCode === 'D' ? 'Demo Mode' : srcCode;
+      const patient = (p[30] || '').replace(/_/g, ' ').trim();
 
       return {
         lang: p[1] === 'e' ? 'en' : 'bi',
@@ -227,13 +257,13 @@
         lowEp: num(19), highEp: num(20),
         pLow: arr(21), pHigh: arr(22),
         agpMed, agpP25, agpP75, days, episodes,
-        range: p[27] || `${num(3) || 7} Days`,
-        gen: p[28] || new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }),
-        source
+        range: (p[27] || `${num(3) || 7} Days`).replace('..', ' – '),
+        gen: (p[28] || '').replace('_', ' • '),
+        source,
+        patient
       };
     }
 
-    // Fallback demo dataset when opened directly without QR hash
     const DEMO_DATA = {
       lang: 'bi', unit: 'mg', daysWin: 7, tLow: 70, tHigh: 180,
       totalPts: 1855, hours: 162, covPct: 96, avgMg: 124, gmiPct: 6.3, cvPct: 29,
@@ -257,10 +287,27 @@
         { w:4, dt:"17 Dec", tm:"08:40 PM", mg:198, dur:45, low:false, p:3 },
         { w:4, dt:"17 Dec", tm:"09:30 AM", mg:66,  dur:20, low:true,  p:1 }
       ],
-      range: "16 Dec - 22 Dec 2026", gen: "Preview Mode", source: "NIVO Demo Preview"
+      range: "16 Dec – 22 Dec 2026", gen: "Preview Mode", source: "NIVO Demo Preview", patient: "NIVO User"
     };
 
-    let D = decodeHash(window.location.hash) || DEMO_DATA;
+    // Persist decoded payload in sessionStorage so iOS print/reload NEVER loses data!
+    function loadPayload() {
+      const fromHash = decodeHash(window.location.hash);
+      if (fromHash) {
+        try { sessionStorage.setItem('nivo_last_hash', window.location.hash); } catch (_) {}
+        return fromHash;
+      }
+      try {
+        const cached = sessionStorage.getItem('nivo_last_hash');
+        if (cached) {
+          const parsed = decodeHash(cached);
+          if (parsed) return parsed;
+        }
+      } catch (_) {}
+      return DEMO_DATA;
+    }
+
+    let D = loadPayload();
     let L = D.lang || 'bi';
     let U = D.unit || 'mg';
 
@@ -277,7 +324,8 @@
       document.documentElement.dir  = x === 'en' ? 'ltr' : 'rtl';
       document.getElementById('bBi').classList.toggle('on', x === 'bi');
       document.getElementById('bEn').classList.toggle('on', x === 'en');
-      document.getElementById('bPr').textContent = x === 'en' ? 'Print / Save PDF' : 'طباعة / حفظ كـ PDF';
+      document.getElementById('bPdf').textContent = x === 'en' ? 'Save / Share PDF' : 'حفظ / مشاركة PDF';
+      document.getElementById('bPr').textContent  = x === 'en' ? 'Print' : 'طباعة';
       draw();
     }
     function setU(x) {
@@ -287,8 +335,51 @@
       draw();
     }
 
+    // Native Real PDF Generator (ZERO browser URL footer, ZERO iOS blank-page bug!)
+    async function downloadPdf() {
+      const btn = document.getElementById('bPdf');
+      const origTxt = btn.textContent;
+      if (typeof html2pdf === 'undefined') {
+        window.print();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = L === 'en' ? 'Generating PDF...' : 'جاري تجهيز الـ PDF...';
+      document.body.classList.add('pdf-export');
+      try {
+        const el = document.getElementById('root');
+        const fname = `NIVO_Glucose_Report_${D.daysWin}d.pdf`;
+        const opt = {
+          margin: 0,
+          filename: fname,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, logging: false, windowWidth: 794 },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
+        };
+        const blob = await html2pdf().set(opt).from(el).outputPdf('blob');
+        const file = new File([blob], fname, { type: 'application/pdf' });
+        // On iPhone/Android, open native Share Sheet so user can Save to Files or send to Doctor via WhatsApp!
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'NIVO Glucose Report' });
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = fname;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') window.print();
+      } finally {
+        document.body.classList.remove('pdf-export');
+        btn.disabled = false;
+        btn.textContent = origTxt;
+      }
+    }
+
     function svgAgp(d, e, T) {
-      const W = 370, H = 140, pL = 32, pR = 10, pT = 8, pB = 20, pw = W - pL - pR, ph = H - pT - pB;
+      const W = 370, H = 138, pL = 32, pR = 10, pT = 8, pB = 20, pw = W - pL - pR, ph = H - pT - pB;
       const yOf = v => pT + ph - ((Math.min(300, Math.max(40, v)) - 40) / 260) * ph;
       const n = Math.max(2, d.agpMed.length), xOf = i => pL + (i / (n - 1)) * pw;
       const med = d.agpMed.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
@@ -335,6 +426,7 @@
 
     function draw() {
       const d = D, e = L === 'en', T = th(d), u = us();
+      const patName = esc(d.patient || (e ? 'NIVO User' : 'مستخدم NIVO'));
       const tar = d.highPct + d.vHighPct, tbr = d.lowPct + d.vLowPct, ins = rules(d, e, T);
       const mxP = Math.max(1, ...[0,1,2,3].map(i => (d.pLow[i]||0) + (d.pHigh[i]||0)));
       const pkL = d.pLow.indexOf(Math.max(...d.pLow)), pkH = d.pHigh.indexOf(Math.max(...d.pHigh));
@@ -360,15 +452,15 @@
               <div class="htitle"><h1>${title}</h1><p>${e ? 'Ambulatory Glucose Summary • Home Companion Display' : 'ملخص القراءات الأسبوعي • Weekly CGM Summary'}</p></div>
             </div>
             <div class="hbadge">
-              <span class="pill">${e ? 'Window:' : 'الفترة:'} <span class="en">${d.range}</span></span>
-              <span style="font-size:10px;color:var(--mu)">${e ? 'Generated:' : 'الإصدار:'} <span class="en">${d.gen}</span></span>
+              <span class="pill">${e ? 'Period:' : 'الفترة:'} <span class="en">${esc(d.range)}</span></span>
+              <span style="font-size:10px;color:var(--mu)">${e ? 'Generated:' : 'الإصدار:'} <span class="en">${esc(d.gen)}</span></span>
             </div>
           </div>
-          <div class="meta">
-            <div><span class="mk">${e ? 'Data Source' : 'مصدر البيانات'}</span><span class="mv">${d.source}</span></div>
+          <div class="patient-banner">
+            <div><span class="mk">${e ? 'Patient Name' : 'اسم المريض (Patient)'}</span><span class="mv mv-pat">${patName}</span></div>
             <div><span class="mk">${e ? 'Target Range' : 'النطاق المستهدف'}</span><span class="mv en">${T.ir} ${u}</span></div>
-            <div><span class="mk">${e ? 'Coverage' : 'تغطية البيانات'}</span><span class="mv en">${d.covPct}% (${d.totalPts} pts)</span></div>
-            <div><span class="mk">${e ? 'Device' : 'الجهاز'}</span><span class="mv en">NIVO Smart CGM</span></div>
+            <div><span class="mk">${e ? 'Sensor Coverage' : 'تغطية القراءات'}</span><span class="mv en">${d.covPct}% (${d.totalPts} pts)</span></div>
+            <div><span class="mk">${e ? 'Data Source' : 'مصدر البيانات'}</span><span class="mv en">${esc(d.source)}</span></div>
           </div>
         </header>
         <div class="sh"><h2 class="st"><span class="sbar"></span>${e ? 'Clinical Summary Metrics' : 'المؤشرات الإحصائية (Clinical Metrics)'}</h2><span class="stag en">ADA Standards of Care / ATTD</span></div>
@@ -404,11 +496,14 @@
         <div class="sh"><h2 class="st"><span class="sbar"></span>${e ? 'Automated Pattern Insights' : 'قاعدة تحليل الأنماط والملاحظات التوعوية'}</h2><span class="stag en">${ins.length} ${e ? 'Matched' : 'حالات'}</span></div>
         <div class="insg">${ins.map(x => `<div class="ins ${x.s}"><div class="ih"><strong style="font-size:11px">${x.t}</strong><span class="ibadge">${x.b}</span></div><p class="ibody">${x.p}</p></div>`).join('')}</div>
         <div class="disc"><h4>${discT}</h4><p>${discB}</p></div>
-        <div class="foot"><span class="en">NIVO Smart CGM • Zero-Knowledge Local Report</span><span class="en">Page 1 / 2</span></div>
+        <div class="foot"><span class="en">NIVO Smart CGM • ${patName}</span><span class="en">Page 1 / 2</span></div>
       </section>
 
       <section class="sheet">
-        <div class="rhdr"><div style="display:flex;align-items:center;gap:7px">${LOGO.replace('width="38" height="38"','width="26" height="26"')}<strong>${title}</strong></div><span class="en" style="font-size:10.5px;color:var(--mu);font-weight:600">${d.range} • ${T.ir} ${u}</span></div>
+        <div class="rhdr">
+          <div style="display:flex;align-items:center;gap:7px">${LOGO.replace('width="38" height="38"','width="26" height="26"')}<strong>${title} — ${patName}</strong></div>
+          <span class="en" style="font-size:10.5px;color:var(--mu);font-weight:600">${esc(d.range)} • ${T.ir} ${u}</span>
+        </div>
         <div class="sh" style="margin-top:0"><h2 class="st"><span class="sbar"></span>${e ? 'Daily Breakdown' : 'ملخص الأيام المسجّلة (Daily Breakdown)'}</h2><span class="stag en">TIR% / Avg ${u}</span></div>
         <div class="dgrid">${d.days.length ? d.days.map(x => `<div class="dcard"><div style="font-size:10px;font-weight:700">${e ? WD_EN[x.w] : WD_AR[x.w]}</div><div class="en" style="font-size:9px;color:var(--mu)">${x.dt}</div><div class="en" style="font-size:14px;font-weight:800;color:${x.tir >= 70 ? 'var(--em)' : x.tir >= 60 ? 'var(--hi)' : 'var(--lo)'}">${x.tir}%</div><div class="en" style="font-size:9px;color:var(--i2)">Avg ${fv(x.avg)}</div><div class="en" style="font-size:8.5px;font-weight:700;margin-top:3px"><span style="color:var(--lo)">L:${x.low}</span> &nbsp;<span style="color:var(--hi)">H:${x.high}</span></div></div>`).join('') : `<div style="grid-column:1/-1;color:var(--mu);text-align:center;padding:12px">${e ? 'No daily data yet' : 'لا توجد أيام مسجلة بعد'}</div>`}</div>
         <div class="sh"><h2 class="st"><span class="sbar"></span>${e ? 'Low & High Episodes Log' : 'سجل نوبات الهبوط والارتفاع (Episodes Log)'}</h2><span class="stag en">${d.episodes.length} ${e ? 'Events' : 'نوبة'}</span></div>
@@ -422,7 +517,10 @@
 
     window.addEventListener('hashchange', () => {
       const parsed = decodeHash(window.location.hash);
-      if (parsed) { D = parsed; setU(D.unit); setL(D.lang); }
+      if (parsed) {
+        try { sessionStorage.setItem('nivo_last_hash', window.location.hash); } catch (_) {}
+        D = parsed; setU(D.unit); setL(D.lang);
+      }
     });
     setU(U);
     setL(L);
