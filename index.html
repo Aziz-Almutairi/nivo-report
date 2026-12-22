@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIVO — تقرير متابعة السكر الأسبوعي | Weekly Glucose Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --em: #14634F; --mint: #16A67F; --ms: #E9F7F3; --mb: #BCE7DA;
+      --vl: #8E1128; --lo: #C4253F; --lb: #FDF1F3;
+      --in: #14634F; --ib: #ECF8F4;
+      --hi: #C98A0B; --hb: #FEF8EC; --vh: #B85408;
+      --ink: #14181F; --i2: #3F4756; --mu: #667085; --ln: #E3E8EF; --sf: #F7F9FB;
+      --fa: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+      --fe: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; background: #E8EEF2; color: var(--ink); font-family: var(--fa); font-size: 12.5px; line-height: 1.5; }
+    html[dir="ltr"] body { font-family: var(--fe); }
+    .en { font-family: var(--fe); direction: ltr; unicode-bidi: isolate; }
+
+    .bar {
+      position: sticky; top: 0; z-index: 50; background: #0F1419; color: #fff;
+      padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+    }
+    .bg { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .seg { display: inline-flex; background: #1D242C; border-radius: 9px; padding: 3px; border: 1px solid #2D3744; }
+    .seg button {
+      border: 0; background: transparent; color: #CBD5E1; font-family: inherit;
+      font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 6px; cursor: pointer;
+    }
+    .seg button.on { background: #16A67F; color: #fff; }
+    .btnp {
+      border: 0; background: linear-gradient(135deg, #22C49A, #14634F); color: #fff;
+      font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 16px;
+      border-radius: 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 2px 10px rgba(22,166,127,0.35);
+    }
+
+    .wrap { padding: 18px 12px 44px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .sheet {
+      width: 210mm; min-height: 297mm; background: #fff;
+      box-shadow: 0 12px 38px rgba(15,23,42,0.14); border-radius: 6px;
+      padding: 10mm 11mm 9mm; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hdr {
+      flex-shrink: 0; background: linear-gradient(135deg, #F4FBF8 0%, #fff 68%, #F2F7FA 100%);
+      border: 1px solid var(--mb); border-top: 4px solid var(--em); border-radius: 11px;
+      padding: 10px 14px; margin-bottom: 8px; position: relative; overflow: hidden;
+    }
+    .hdr::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(20,99,79,0.06) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .htop { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .bdiv { width: 1px; height: 34px; background: #D0DDE6; }
+    .htitle h1 { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.25; }
+    .htitle p { margin: 2px 0 0; font-size: 10.5px; color: var(--em); font-weight: 600; }
+    .hbadge { text-align: end; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .pill { background: var(--em); color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .meta {
+      position: relative; z-index: 1; margin-top: 8px; padding-top: 7px;
+      border-top: 1px dashed #CBE0DA; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .mk { font-size: 9.5px; color: var(--mu); font-weight: 600; display: block; }
+    .mv { font-size: 11px; font-weight: 700; }
+
+    .sh { display: flex; align-items: center; justify-content: space-between; margin: 7px 0 5px; flex-shrink: 0; }
+    .st { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin: 0; }
+    .sbar { width: 4px; height: 14px; border-radius: 4px; background: var(--mint); display: inline-block; }
+    .stag { font-size: 9.5px; color: var(--mu); font-weight: 600; background: var(--sf); border: 1px solid var(--ln); padding: 2px 8px; border-radius: 999px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 8px; flex-shrink: 0; }
+    .kpi { border: 1px solid var(--ln); border-radius: 9px; padding: 8px 10px; }
+    .kt { display: flex; justify-content: space-between; font-size: 10px; color: var(--mu); font-weight: 600; }
+    .kv { font-family: var(--fe); font-size: 20px; font-weight: 800; margin: 2px 0; line-height: 1.1; direction: ltr; text-align: start; }
+    html[dir="rtl"] .kv { text-align: right; }
+    .ku { font-size: 10.5px; font-weight: 600; color: var(--mu); }
+    .kf { font-size: 10px; color: var(--i2); font-weight: 600; }
+
+    .card { border: 1px solid var(--ln); border-radius: 9px; padding: 8px 11px; margin-bottom: 8px; flex-shrink: 0; }
+    .tbar { height: 20px; border-radius: 7px; overflow: hidden; display: flex; background: #EDF2F7; margin: 5px 0 7px; }
+    .tseg { display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--fe); font-size: 9.5px; font-weight: 700; }
+    .tleg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .ti { background: var(--sf); border: 1px solid var(--ln); border-radius: 7px; padding: 4px 6px; }
+    .tit { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; }
+    .tir { font-family: var(--fe); font-size: 9px; color: var(--mu); display: block; direction: ltr; }
+    .tig { font-size: 8.5px; color: #7A8699; display: block; }
+
+    .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin-bottom: 8px; flex-shrink: 0; }
+    .aleg { display: flex; gap: 10px; font-size: 9px; color: #475569; margin-bottom: 3px; }
+    .trow { display: grid; grid-template-columns: 76px 1fr 44px; align-items: center; gap: 7px; margin-bottom: 7px; }
+    .ttr { height: 12px; background: #EEF2F6; border-radius: 999px; overflow: hidden; display: flex; }
+    .peak { margin-top: 6px; padding: 5px 9px; border-radius: 7px; font-size: 10.5px; font-weight: 700; display: flex; justify-content: space-between; }
+
+    .insg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; flex-shrink: 0; }
+    .ins { border-radius: 8px; padding: 6px 10px; border: 1px solid var(--ln); border-inline-start-width: 4px; }
+    .ins.shigh { background: var(--lb); border-color: #F5C7CF; border-inline-start-color: var(--lo); }
+    .ins.smed  { background: var(--hb); border-color: #F3DEB0; border-inline-start-color: var(--hi); }
+    .ins.sok   { background: var(--ib); border-color: var(--mb); border-inline-start-color: var(--em); }
+    .ins.sinfo { background: #F4F7FB; border-color: #D6E1EE; border-inline-start-color: #3B82F6; }
+    .ih { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+    .ibadge { font-size: 9px; font-weight: 700; padding: 1.5px 7px; border-radius: 999px; color: #fff; white-space: nowrap; }
+    .shigh .ibadge { background: var(--lo); } .smed .ibadge { background: var(--hi); }
+    .sok .ibadge { background: var(--em); } .sinfo .ibadge { background: #3B82F6; }
+    .ibody { margin: 0; font-size: 10.5px; color: var(--i2); line-height: 1.45; }
+
+    .rhdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px; margin-bottom: 9px; border-bottom: 2px solid var(--em); flex-shrink: 0; }
+    .dgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 10px; flex-shrink: 0; }
+    .dcard { border: 1px solid var(--ln); border-radius: 8px; padding: 6px 4px; text-align: center; background: var(--sf); }
+    table.et { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 10px; }
+    table.et th { background: #F1F6F5; color: var(--em); font-weight: 700; text-align: start; padding: 6px 7px; border-top: 1px solid var(--mb); border-bottom: 1.5px solid var(--mb); }
+    table.et td { padding: 5.5px 7px; border-bottom: 1px solid var(--ln); }
+    table.et tr:nth-child(even) td { background: #FAFBFD; }
+    .tp { display: inline-block; padding: 1.5px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+    .tpvl { background: #FDE8EC; color: var(--vl); } .tpl { background: var(--lb); color: var(--lo); }
+    .tph  { background: var(--hb); color: #9A6507; } .tpvh { background: #FDF3EB; color: var(--vh); }
+
+    .dbox { border: 1px dashed #B9C8D4; background: #FAFCFD; border-radius: 9px; padding: 8px 11px; margin-bottom: 8px; flex-shrink: 0; }
+    .dline { height: 18px; border-bottom: 1px solid #E2E8F0; }
+    .disc { margin-top: auto; flex-shrink: 0; background: #F6F8FA; border: 1px solid #D5DEE7; border-inline-start: 4px solid #475569; border-radius: 8px; padding: 7px 10px; }
+    .disc h4 { margin: 0 0 2px; font-size: 10px; color: #1E293B; }
+    .disc p { margin: 0; font-size: 9.3px; color: #475569; line-height: 1.45; }
+    .foot { margin-top: 5px; display: flex; justify-content: space-between; font-size: 9px; color: #8492A6; flex-shrink: 0; }
+
+    @media (max-width: 820px) {
+      .sheet { width: 100%; min-height: auto; padding: 13px; }
+      .kpis, .meta { grid-template-columns: repeat(2, 1fr); }
+      .cols { grid-template-columns: 1fr; }
+      .dgrid { grid-template-columns: repeat(4, 1fr); }
+      .tleg { grid-template-columns: repeat(3, 1fr); }
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .bar { display: none !important; }
+      .wrap { padding: 0; gap: 0; }
+      .sheet {
+        width: 210mm; height: 297mm; min-height: 297mm; margin: 0;
+        box-shadow: none; border-radius: 0; page-break-after: always; break-after: page;
+      }
+      .sheet:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="bg">
+      <div class="seg">
+        <button id="bBi" onclick="setL('bi')">ثنائي (عربي + EN)</button>
+        <button id="bEn" onclick="setL('en')">English</button>
+      </div>
+      <div class="seg">
+        <button id="bMg" onclick="setU('mg')">mg/dL</button>
+        <button id="bMm" onclick="setU('mmol')">mmol/L</button>
+      </div>
+    </div>
+    <button class="btnp" onclick="window.print()" id="bPr">طباعة / حفظ كـ PDF</button>
+  </div>
+
+  <div class="wrap" id="root"></div>
+
+  <script>
+    const LOGO = `<svg viewBox="0 0 512 512" width="38" height="38"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="256" y1="84" x2="256" y2="428"><stop offset="0%" stop-color="#22C49A"/><stop offset="52%" stop-color="#15967B"/><stop offset="100%" stop-color="#0E6B62"/></linearGradient></defs><path d="M84,212V158a74,74 0 0 1 74-74H354a74,74 0 0 1 74,74v78q0,22-22,22H378c-24,0-30,88-54,88-18,0-26-22-34-42" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round"/><path d="M428,300v54a74,74 0 0 1-74,74H158a74,74 0 0 1-74-74V276q0-22 22-22h28c24,0 30-88 54-88 18,0 26,22 34,42" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round"/><path d="M256,196s-35,44-35,70a35,35 0 0 0 70,0c0-26-35-70-35-70z" fill="#14161A"/></svg>`;
+    const WD   = `<svg viewBox="260 480 295 240" width="50" height="40"><path d="M278,612V494l58,80V494M366,494v80M392,494l28,80 28-80" fill="none" stroke="#14161A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="496" cy="534" rx="37" ry="40" fill="none" stroke="#14161A" stroke-width="16"/><path d="M533,622v26q0,22-22,22H344M468,670v-46" fill="none" stroke="#14161A" stroke-width="16" stroke-linecap="round"/><circle cx="396" cy="645" r="25" fill="none" stroke="#14161A" stroke-width="16"/><circle cx="303" cy="645" r="25" fill="none" stroke="#14161A" stroke-width="16"/><path d="M328,647v27c0,26-20,37-46,33" fill="none" stroke="#14161A" stroke-width="16" stroke-linecap="round"/><circle cx="533" cy="598" r="7.5" fill="#14161A"/><circle cx="458" cy="696" r="7.5" fill="#14161A"/><circle cx="478" cy="696" r="7.5" fill="#14161A"/><circle cx="396" cy="583" r="7.5" fill="#16A67F"/><circle cx="384" cy="600" r="7.5" fill="#16A67F"/><circle cx="408" cy="600" r="7.5" fill="#16A67F"/></svg>`;
+    const WD_AR = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+    const WD_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    const MONS  = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const P_AR  = ["الليل","الصباح","العصر","المساء"];
+    const P_EN  = ["Night","Morning","Afternoon","Evening"];
+    const P_HR  = ["12–6a","6–12p","12–6p","6–12a"];
+
+    // Compact Zero-Knowledge Hash Decoder (v1|...)
+    // Format:
+    // v1|lang(a/e)|unit(m/l)|daysWin|tLow|tHigh|totalPts|hours|covPct|avgMg|gmi10|cvPct|minMg|maxMg|vLow|low|in|high|vHigh|lowEp|highEp
+    // |pLow(4)|pHigh(4)|agpMed(12)|agpIqr(12)|days(w.d.m.tir.avg.l.h;...)|episodes(w.d.m.hhmm.mg.dur.low.p;...)|range|gen|src
+    function decodeHash(hashStr) {
+      const raw = decodeURIComponent((hashStr || '').replace(/^#/, '').trim());
+      if (!raw.startsWith('v1|')) return null;
+      const p = raw.split('|');
+      if (p.length < 27) return null;
+      const num = (i) => Number(p[i] || 0);
+      const arr = (i) => (p[i] ? p[i].split(',').map(Number) : []);
+      const agpMed = arr(23);
+      const agpIqr = arr(24);
+      const agpP25 = agpMed.map((m, i) => Math.max(40, m - (agpIqr[i] || 0)));
+      const agpP75 = agpMed.map((m, i) => Math.min(350, m + (agpIqr[i] || 0)));
+
+      const days = (p[25] ? p[25].split(';') : []).filter(Boolean).map(s => {
+        const x = s.split('.');
+        return {
+          w: Number(x[0]) % 7,
+          dt: `${x[1]} ${MONS[(Number(x[2]) - 1 + 12) % 12]}`,
+          tir: Number(x[3]), avg: Number(x[4]), low: Number(x[5]), high: Number(x[6])
+        };
+      });
+
+      const episodes = (p[26] ? p[26].split(';') : []).filter(Boolean).map(s => {
+        const x = s.split('.');
+        const hh = Number(x[3].slice(0, 2)), mm = x[3].slice(2, 4);
+        const h12 = (hh % 12) || 12;
+        return {
+          w: Number(x[0]) % 7,
+          dt: `${x[1]} ${MONS[(Number(x[2]) - 1 + 12) % 12]}`,
+          tm: `${String(h12).padStart(2,'0')}:${mm} ${hh >= 12 ? 'PM' : 'AM'}`,
+          mg: Number(x[4]), dur: Number(x[5]), low: Number(x[6]) === 1, p: Number(x[7]) & 3
+        };
+      });
+
+      const srcCode = p[29] || 'L';
+      const source = srcCode === 'L' ? 'LibreLinkUp CGM' : srcCode === 'D' ? 'Demo Mode' : srcCode;
+
+      return {
+        lang: p[1] === 'e' ? 'en' : 'bi',
+        unit: p[2] === 'l' ? 'mmol' : 'mg',
+        daysWin: num(3) || 7, tLow: num(4) || 70, tHigh: num(5) || 180,
+        totalPts: num(6), hours: num(7), covPct: num(8),
+        avgMg: num(9), gmiPct: num(10) / 10, cvPct: num(11),
+        minMg: num(12), maxMg: num(13),
+        vLowPct: num(14), lowPct: num(15), inPct: num(16), highPct: num(17), vHighPct: num(18),
+        lowEp: num(19), highEp: num(20),
+        pLow: arr(21), pHigh: arr(22),
+        agpMed, agpP25, agpP75, days, episodes,
+        range: p[27] || `${num(3) || 7} Days`,
+        gen: p[28] || new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }),
+        source
+      };
+    }
+
+    // Fallback demo dataset when opened directly without QR hash
+    const DEMO_DATA = {
+      lang: 'bi', unit: 'mg', daysWin: 7, tLow: 70, tHigh: 180,
+      totalPts: 1855, hours: 162, covPct: 96, avgMg: 124, gmiPct: 6.3, cvPct: 29,
+      minMg: 62, maxMg: 212, vLowPct: 0, lowPct: 3, inPct: 81, highPct: 16, vHighPct: 0,
+      lowEp: 2, highEp: 4, pLow: [1,1,0,0], pHigh: [0,1,1,2],
+      agpMed: [110,98,92,104,128,144,132,126,138,154,142,120],
+      agpP25: [92,80,74,88,108,120,112,106,116,128,118,100],
+      agpP75: [130,118,112,124,152,172,158,150,164,186,170,144],
+      days: [
+        { w:3, dt:"16 Dec", tir:84, avg:120, low:0, high:0 },
+        { w:4, dt:"17 Dec", tir:78, avg:128, low:1, high:1 },
+        { w:5, dt:"18 Dec", tir:80, avg:126, low:0, high:1 },
+        { w:6, dt:"19 Dec", tir:86, avg:118, low:0, high:0 },
+        { w:0, dt:"20 Dec", tir:76, avg:132, low:1, high:1 },
+        { w:1, dt:"21 Dec", tir:82, avg:122, low:0, high:1 },
+        { w:2, dt:"22 Dec", tir:83, avg:121, low:0, high:0 }
+      ],
+      episodes: [
+        { w:1, dt:"21 Dec", tm:"09:15 PM", mg:212, dur:55, low:false, p:3 },
+        { w:0, dt:"20 Dec", tm:"03:20 AM", mg:62,  dur:25, low:true,  p:0 },
+        { w:4, dt:"17 Dec", tm:"08:40 PM", mg:198, dur:45, low:false, p:3 },
+        { w:4, dt:"17 Dec", tm:"09:30 AM", mg:66,  dur:20, low:true,  p:1 }
+      ],
+      range: "16 Dec - 22 Dec 2026", gen: "Preview Mode", source: "NIVO Demo Preview"
+    };
+
+    let D = decodeHash(window.location.hash) || DEMO_DATA;
+    let L = D.lang || 'bi';
+    let U = D.unit || 'mg';
+
+    const fv = (m) => U === 'mmol' ? (m / 18.0182).toFixed(1) : String(Math.round(m));
+    const us = () => U === 'mmol' ? 'mmol/L' : 'mg/dL';
+    const th = (d) => U === 'mmol'
+      ? { vl:'3.0', lo:`3.0–${((d.tLow-1)/18.0182).toFixed(1)}`, ir:`${(d.tLow/18.0182).toFixed(1)}–${(d.tHigh/18.0182).toFixed(1)}`, hi:`${((d.tHigh+1)/18.0182).toFixed(1)}–13.9`, vh:'13.9', tl:(d.tLow/18.0182).toFixed(1), th:(d.tHigh/18.0182).toFixed(1) }
+      : { vl:'54',  lo:`54–${d.tLow-1}`, ir:`${d.tLow}–${d.tHigh}`, hi:`${d.tHigh+1}–250`, vh:'250', tl:String(d.tLow), th:String(d.tHigh) };
+    const dur = (m, e) => { const h = Math.floor(m / 60), r = m % 60; return e ? (h ? `${h}h ${r}m` : `${r}m`) : (h ? `${h}س ${r}د` : `${r}د`); };
+
+    function setL(x) {
+      L = x;
+      document.documentElement.lang = x === 'en' ? 'en' : 'ar';
+      document.documentElement.dir  = x === 'en' ? 'ltr' : 'rtl';
+      document.getElementById('bBi').classList.toggle('on', x === 'bi');
+      document.getElementById('bEn').classList.toggle('on', x === 'en');
+      document.getElementById('bPr').textContent = x === 'en' ? 'Print / Save PDF' : 'طباعة / حفظ كـ PDF';
+      draw();
+    }
+    function setU(x) {
+      U = x;
+      document.getElementById('bMg').classList.toggle('on', x === 'mg');
+      document.getElementById('bMm').classList.toggle('on', x === 'mmol');
+      draw();
+    }
+
+    function svgAgp(d, e, T) {
+      const W = 370, H = 140, pL = 32, pR = 10, pT = 8, pB = 20, pw = W - pL - pR, ph = H - pT - pB;
+      const yOf = v => pT + ph - ((Math.min(300, Math.max(40, v)) - 40) / 260) * ph;
+      const n = Math.max(2, d.agpMed.length), xOf = i => pL + (i / (n - 1)) * pw;
+      const med = d.agpMed.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+      const band = [...d.agpP75.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`),
+                    ...d.agpP25.slice().reverse().map((v, r) => `${xOf(n - 1 - r).toFixed(1)},${yOf(v).toFixed(1)}`)].join(' ');
+      const yH = yOf(d.tHigh), yL = yOf(d.tLow);
+      return `<div class="aleg"><span><i style="display:inline-block;width:9px;height:6px;background:rgba(20,99,79,.24);border-radius:2px"></i> 25–75% IQR</span><span><i style="display:inline-block;width:11px;height:2px;background:#14634F;vertical-align:middle"></i> ${e ? 'Median' : 'الوسيط (Median)'}</span><span class="en">${T.ir}</span></div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">
+        <rect x="${pL}" y="${yH.toFixed(1)}" width="${pw}" height="${(yL - yH).toFixed(1)}" fill="#16A67F" fill-opacity=".11"/>
+        <rect x="${pL}" y="${yL.toFixed(1)}" width="${pw}" height="${(pT + ph - yL).toFixed(1)}" fill="#C4253F" fill-opacity=".06"/>
+        ${[[d.tLow, T.tl, '#C4253F'], [d.tHigh, T.th, '#14634F'], [250, T.vh, '#C98A0B']].map(g => {
+          const y = yOf(g[0]).toFixed(1);
+          return `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="${g[2]}" stroke-opacity=".45" stroke-dasharray="4,3"/><text x="${pL - 4}" y="${+y + 3}" text-anchor="end" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" fill="${g[2]}">${g[1]}</text>`;
+        }).join('')}
+        ${d.totalPts && d.agpMed.length ? `<polygon points="${band}" fill="#14634F" fill-opacity=".20"/><polyline points="${med}" fill="none" stroke="#14634F" stroke-width="2.3" stroke-linecap="round"/>` : ''}
+        <line x1="${pL}" y1="${pT + ph}" x2="${W - pR}" y2="${pT + ph}" stroke="#CBD5E1"/>
+        ${[[0,'12a'],[.25,'6a'],[.5,'12p'],[.75,'6p'],[1,'12a']].map(t => `<text x="${(pL + t[0] * pw).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#667085">${t[1]}</text>`).join('')}
+      </svg>`;
+    }
+
+    function rules(d, e, T) {
+      const u = us(), out = [];
+      const pkH = d.pHigh.indexOf(Math.max(...d.pHigh));
+      if (d.totalPts === 0) {
+        out.push({ s:'sinfo', b:e?'Collecting':'جاري التجميع', t:e?'Waiting for archived readings':'بانتظار تجمع قراءات كافية في الأرشيف', p:e?'Keep NIVO connected to build your 7-day summary.':'أبقِ جهاز NIVO متصلاً لتجميع قراءات الأسبوع تلقائياً.' });
+        return out;
+      }
+      if (d.vLowPct >= 1 || (d.minMg > 0 && d.minMg < 54))
+        out.push({ s:'shigh', b:e?'High Priority':'أولوية للمراجعة | High Priority', t:e?`Level 2 Low Detected (< ${T.vl} ${u})`:`رصد هبوط من المستوى الثاني (Level 2 Low < ${T.vl} ${u})`, p:e?`Readings below ${T.vl} ${u} were ${d.vLowPct}% (lowest ${fv(d.minMg)} ${u}). ADA Standards of Care target <1%. Review these timestamps with your physician.`:`تم تسجيل قراءات دون ${T.vl} ${u} بنسبة ${d.vLowPct}% (أدنى قراءة ${fv(d.minMg)} ${u}). الهدف المرجعي العام وفق ADA هو أقل من 1%. يُنصح بعرض التوقيت على الطبيب.` });
+      if (d.pLow[0] >= 2)
+        out.push({ s:'shigh', b:e?'Nocturnal Pattern':'نمط ليلي | Nocturnal', t:e?'Recurring Nocturnal Lows (12–6 AM)':'تكرار الهبوط خلال فترة الليل (12ص – 6ص)', p:e?`${d.pLow[0]} overnight low episodes occurred. Sharing this pattern helps your care team evaluate nighttime stability.`:`تكررت نوبات الهبوط أثناء ساعات النوم (${d.pLow[0]} نوبات). توثيق هذا النمط يساعد الطبيب في تقييم استقرار السكر الليلي.` });
+      if (d.highPct + d.vHighPct > 25)
+        out.push({ s:'smed', b:e?'Elevated TAR':'ارتفاع متكرر | Elevated TAR', t:e?`Elevated Time Above Range (TAR ${d.highPct+d.vHighPct}%)`:`ارتفاع الوقت فوق النطاق (TAR ${d.highPct+d.vHighPct}%)`, p:e?`${d.highPct+d.vHighPct}% above ${T.th} ${u} (${d.vHighPct}% above ${T.vh} ${u}), peaking in ${P_EN[pkH]}. General ADA reference is TAR <25%.`:`قضت القراءات ${d.highPct+d.vHighPct}% فوق ${T.th} ${u} (منها ${d.vHighPct}% فوق ${T.vh} ${u}) وذروتها في فترة «${P_AR[pkH]}». المرجع العام وفق ADA هو أقل من 25%.` });
+      if (d.cvPct > 36)
+        out.push({ s:'smed', b:e?'High Variability':'تذبذب ملحوظ | High CV', t:e?`Elevated Glycemic Variability (CV ${d.cvPct}%)`:`ارتفاع معامل التذبذب السكري (CV = ${d.cvPct}%)`, p:e?'CV exceeded the ADA ≤36% stability reference, indicating wider swings between highs and lows. Discuss with your physician.':'تجاوز التذبذب الحد المستقر وفق ADA (≤36%) مما يعكس تبايناً ملحوظاً بين الصعود والهبوط. يُستحسن مناقشته مع الطبيب.' });
+      if (d.inPct >= 70 && (d.lowPct + d.vLowPct) < 4 && d.cvPct <= 36)
+        out.push({ s:'sok', b:e?'On Target':'مؤشر مستقر | On Target', t:e?`Strong Stability (TIR ${d.inPct}% | CV ${d.cvPct}%)`:`استقرار ممتاز ضمن النطاق (TIR ${d.inPct}% | CV ${d.cvPct}%)`, p:e?`Achieved ≥70% Time in Range (${T.ir} ${u}) with low hypoglycemia exposure and stable variability per ADA targets.`:`حققت القراءات ≥70% داخل النطاق المستهدف (${T.ir} ${u}) مع انخفاض الهبوط واستقرار التذبذب وفق معايير ADA.` });
+      if (d.covPct < 70)
+        out.push({ s:'sinfo', b:e?'Data Coverage':'تغطية البيانات', t:e?`Partial Coverage (${d.covPct}% • ${d.hours}h)`:`تغطية جزئية للبيانات (${d.covPct}% • ${d.hours} ساعة)`, p:e?'Archive is still accumulating full-week readings; interpret percentages accordingly with your physician.':'الأرشيف لا يزال يجمع قراءات الأسبوع بالكامل؛ يُراعى ذلك عند مراجعة النسب مع الطبيب.' });
+      if (!out.length)
+        out.push({ s:'sok', b:e?'Summary':'ملخص عام', t:e?'Balanced Weekly Pattern':'نمط أسبوعي متوازن', p:e?'No major high-risk clusters detected; continue routine monitoring and physician follow-up.':'لم تُرصد بؤر خطر مرتفعة خلال الفترة؛ استمر في المتابعة الدورية مع الطبيب.' });
+      return out.slice(0, 4);
+    }
+
+    function draw() {
+      const d = D, e = L === 'en', T = th(d), u = us();
+      const tar = d.highPct + d.vHighPct, tbr = d.lowPct + d.vLowPct, ins = rules(d, e, T);
+      const mxP = Math.max(1, ...[0,1,2,3].map(i => (d.pLow[i]||0) + (d.pHigh[i]||0)));
+      const pkL = d.pLow.indexOf(Math.max(...d.pLow)), pkH = d.pHigh.indexOf(Math.max(...d.pHigh));
+      const discT = e ? 'IMPORTANT REGULATORY & MEDICAL DISCLAIMER' : 'تنبيه طبي وتنظيمي مهم — إخلاء مسؤولية (Medical Disclaimer)';
+      const discB = e
+        ? 'This report is for home-monitoring informational display only and is NOT a medical evaluation, diagnosis, or treatment plan. NIVO is a secondary companion display only; readings may be subject to sensor lag time or network latency and do not replace primary CGM or blood glucose testing. Always consult your physician before making any insulin or therapy decisions. Reference targets reflect general ADA Standards of Care.'
+        : 'هذا التقرير مُعدّ لأغراض عرض البيانات والمتابعة المنزلية فقط، ولا يُعد تقييماً أو تشخيصاً طبياً ولا يُغني عن استشارة الطبيب المختص. جهاز NIVO (نيڤو) هو شاشة عرض مساعدة ثانوية فقط، وقد تخضع القراءات للفارق الزمني للحساس (Lag Time) أو تأخر الاتصال ولا تحل محل جهاز القياس الرئيسي أو فحص الدم. يجب مراجعة الطبيب المختص وعدم الاعتماد على هذا التقرير لتحديد أو تعديل جرعات الأنسولين. النطاقات المرجعية استرشادية وفق معايير ADA العامة.';
+      const title = e ? `${d.daysWin}-Day Glucose Report` : `تقرير متابعة السكر (${d.daysWin} أيام)`;
+      const peak = d.pLow[pkL] > 0 && d.pLow[pkL] >= d.pHigh[pkH]
+        ? `<div class="peak" style="background:var(--lb);color:var(--lo)"><span>${e ? `Peak Lows: ${P_EN[pkL]} (${P_HR[pkL]})` : `ذروة الهبوط: ${P_AR[pkL]} (${P_HR[pkL]})`}</span><span class="en">${d.pLow[pkL]}</span></div>`
+        : d.pHigh[pkH] > 0
+          ? `<div class="peak" style="background:var(--hb);color:#9A6507"><span>${e ? `Peak Highs: ${P_EN[pkH]} (${P_HR[pkH]})` : `ذروة الارتفاع: ${P_AR[pkH]} (${P_HR[pkH]})`}</span><span class="en">${d.pHigh[pkH]}</span></div>`
+          : `<div class="peak" style="background:var(--ib);color:var(--em)"><span>${e ? 'No episode clusters' : 'لا توجد بؤر نوبات متكررة'}</span><span class="en">OK</span></div>`;
+      const epB = (ep) => ep.low
+        ? (ep.mg < 54 ? `<span class="tp tpvl">${e ? `Very Low <${T.vl}` : `هبوط حاد <${T.vl}`}</span>` : `<span class="tp tpl">${e ? `Low ${T.lo}` : `هبوط ${T.lo}`}</span>`)
+        : (ep.mg > 250 ? `<span class="tp tpvh">${e ? `Very High >${T.vh}` : `ارتفاع شديد >${T.vh}`}</span>` : `<span class="tp tph">${e ? `High ${T.hi}` : `ارتفاع ${T.hi}`}</span>`);
+
+      document.getElementById('root').innerHTML = `
+      <section class="sheet">
+        <header class="hdr">
+          <div class="htop">
+            <div class="brand">${LOGO}${WD}<div class="bdiv"></div>
+              <div class="htitle"><h1>${title}</h1><p>${e ? 'Ambulatory Glucose Summary • Home Companion Display' : 'ملخص القراءات الأسبوعي • Weekly CGM Summary'}</p></div>
+            </div>
+            <div class="hbadge">
+              <span class="pill">${e ? 'Window:' : 'الفترة:'} <span class="en">${d.range}</span></span>
+              <span style="font-size:10px;color:var(--mu)">${e ? 'Generated:' : 'الإصدار:'} <span class="en">${d.gen}</span></span>
+            </div>
+          </div>
+          <div class="meta">
+            <div><span class="mk">${e ? 'Data Source' : 'مصدر البيانات'}</span><span class="mv">${d.source}</span></div>
+            <div><span class="mk">${e ? 'Target Range' : 'النطاق المستهدف'}</span><span class="mv en">${T.ir} ${u}</span></div>
+            <div><span class="mk">${e ? 'Coverage' : 'تغطية البيانات'}</span><span class="mv en">${d.covPct}% (${d.totalPts} pts)</span></div>
+            <div><span class="mk">${e ? 'Device' : 'الجهاز'}</span><span class="mv en">NIVO Smart CGM</span></div>
+          </div>
+        </header>
+        <div class="sh"><h2 class="st"><span class="sbar"></span>${e ? 'Clinical Summary Metrics' : 'المؤشرات الإحصائية (Clinical Metrics)'}</h2><span class="stag en">ADA Standards of Care / ATTD</span></div>
+        <div class="kpis">
+          <div class="kpi"><div class="kt"><span>${e ? 'Average' : 'متوسط السكر'}</span><span class="en">AVG</span></div><div class="kv">${d.totalPts ? fv(d.avgMg) : '--'} <span class="ku">${u}</span></div><div class="kf en">Min ${d.minMg ? fv(d.minMg) : '--'} • Max ${d.maxMg ? fv(d.maxMg) : '--'}</div></div>
+          <div class="kpi"><div class="kt"><span>${e ? 'Glucose Mgmt' : 'المؤشر التقديري'}</span><span class="en">GMI</span></div><div class="kv">${d.totalPts ? d.gmiPct.toFixed(1) : '--'}<span class="ku">%</span></div><div class="kf">${e ? 'Est. (14d std)' : 'تقدير (المعيار 14ي)'}</div></div>
+          <div class="kpi"><div class="kt"><span>${e ? 'Variability' : 'التذبذب السكري'}</span><span class="en">CV%</span></div><div class="kv" style="color:${d.cvPct <= 36 ? 'var(--em)' : 'var(--hi)'}">${d.totalPts ? d.cvPct : '--'}<span class="ku">%</span></div><div class="kf">${d.cvPct <= 36 ? (e ? 'Stable (≤36%)' : 'مستقر (≤36%)') : (e ? 'High (>36%)' : 'متذبذب (>36%)')}</div></div>
+          <div class="kpi"><div class="kt"><span>${e ? 'Episodes' : 'نوبات الفترة'}</span><span class="en">LOW / HIGH</span></div><div class="kv"><span style="color:var(--lo)">${d.lowEp}</span> / <span style="color:var(--hi)">${d.highEp}</span></div><div class="kf">${e ? `${d.lowEp} Low • ${d.highEp} High` : `${d.lowEp} هبوط • ${d.highEp} ارتفاع`}</div></div>
+        </div>
+        <div class="card">
+          <div class="sh" style="margin:0 0 3px"><h2 class="st"><span class="sbar"></span>${e ? 'Time in Ranges (ADA / ATTD)' : 'توزيع الوقت في النطاقات (ADA / ATTD)'}</h2><span class="stag en">TIR ${d.inPct}% | TBR ${tbr}% | TAR ${tar}%</span></div>
+          <div class="tbar" dir="ltr">${d.vLowPct ? `<div class="tseg" style="width:${d.vLowPct}%;background:var(--vl)">${d.vLowPct >= 4 ? d.vLowPct + '%' : ''}</div>` : ''}${d.lowPct ? `<div class="tseg" style="width:${d.lowPct}%;background:var(--lo)">${d.lowPct >= 4 ? d.lowPct + '%' : ''}</div>` : ''}<div class="tseg" style="width:${d.inPct}%;background:var(--in)">${d.inPct ? d.inPct + '%' : ''}</div>${d.highPct ? `<div class="tseg" style="width:${d.highPct}%;background:var(--hi)">${d.highPct >= 5 ? d.highPct + '%' : ''}</div>` : ''}${d.vHighPct ? `<div class="tseg" style="width:${d.vHighPct}%;background:var(--vh)">${d.vHighPct >= 4 ? d.vHighPct + '%' : ''}</div>` : ''}</div>
+          <div class="tleg">
+            <div class="ti"><div class="tit"><span style="color:var(--vl)">${e ? 'Very Low' : 'هبوط حاد'}</span><span class="en">${d.vLowPct}%</span></div><span class="tir">&lt; ${T.vl} ${u}</span><span class="tig en">ADA &lt;1%</span></div>
+            <div class="ti"><div class="tit"><span style="color:var(--lo)">${e ? 'Low (TBR)' : 'هبوط'}</span><span class="en">${d.lowPct}%</span></div><span class="tir">${T.lo} ${u}</span><span class="tig en">TBR &lt;4%</span></div>
+            <div class="ti" style="background:var(--ib);border-color:var(--mb)"><div class="tit"><span style="color:var(--in)">${e ? 'In Range' : 'في النطاق'}</span><span class="en">${d.inPct}%</span></div><span class="tir">${T.ir} ${u}</span><span class="tig en">ADA ≥70%</span></div>
+            <div class="ti"><div class="tit"><span style="color:var(--hi)">${e ? 'High (TAR)' : 'ارتفاع'}</span><span class="en">${d.highPct}%</span></div><span class="tir">${T.hi} ${u}</span><span class="tig en">TAR &lt;25%</span></div>
+            <div class="ti"><div class="tit"><span style="color:var(--vh)">${e ? 'Very High' : 'ارتفاع شديد'}</span><span class="en">${d.vHighPct}%</span></div><span class="tir">&gt; ${T.vh} ${u}</span><span class="tig en">ADA &lt;5%</span></div>
+          </div>
+        </div>
+        <div class="cols">
+          <div class="card" style="margin:0"><div class="sh" style="margin:0 0 4px"><h2 class="st" style="font-size:11.5px"><span class="sbar"></span>${e ? '24-Hour Glucose Profile' : 'الملف اليومي للسكر (24h AGP)'}</h2></div>${svgAgp(d, e, T)}</div>
+          <div class="card" style="margin:0"><div class="sh" style="margin:0 0 6px"><h2 class="st" style="font-size:11.5px"><span class="sbar"></span>${e ? 'By Time of Day' : 'حسب وقت اليوم'}</h2><span style="font-size:9px;color:var(--mu)">● ${e ? 'Low / High' : 'هبوط / ارتفاع'}</span></div>
+            ${[0,1,2,3].map(i => {
+              const l = d.pLow[i] || 0, h = d.pHigh[i] || 0, tot = l + h;
+              const fw = tot ? Math.max(12, Math.round(tot / mxP * 100)) : 0;
+              const lw = tot ? Math.round(l / tot * fw) : 0, hw = Math.max(0, fw - lw);
+              return `<div class="trow"><div style="font-size:10.5px;font-weight:600;line-height:1.15">${e ? P_EN[i] : P_AR[i]}<br><span class="en" style="font-size:9px;color:var(--mu)">${P_HR[i]}</span></div><div class="ttr" dir="ltr">${lw ? `<div style="width:${lw}%;background:var(--lo)"></div>` : ''}${hw ? `<div style="width:${hw}%;background:var(--hi)"></div>` : ''}</div><div class="en" style="font-size:10px;font-weight:700;text-align:end">${l} / ${h}</div></div>`;
+            }).join('')}
+            ${peak}
+          </div>
+        </div>
+        <div class="sh"><h2 class="st"><span class="sbar"></span>${e ? 'Automated Pattern Insights' : 'قاعدة تحليل الأنماط والملاحظات التوعوية'}</h2><span class="stag en">${ins.length} ${e ? 'Matched' : 'حالات'}</span></div>
+        <div class="insg">${ins.map(x => `<div class="ins ${x.s}"><div class="ih"><strong style="font-size:11px">${x.t}</strong><span class="ibadge">${x.b}</span></div><p class="ibody">${x.p}</p></div>`).join('')}</div>
+        <div class="disc"><h4>${discT}</h4><p>${discB}</p></div>
+        <div class="foot"><span class="en">NIVO Smart CGM • Zero-Knowledge Local Report</span><span class="en">Page 1 / 2</span></div>
+      </section>
+
+      <section class="sheet">
+        <div class="rhdr"><div style="display:flex;align-items:center;gap:7px">${LOGO.replace('width="38" height="38"','width="26" height="26"')}<strong>${title}</strong></div><span class="en" style="font-size:10.5px;color:var(--mu);font-weight:600">${d.range} • ${T.ir} ${u}</span></div>
+        <div class="sh" style="margin-top:0"><h2 class="st"><span class="sbar"></span>${e ? 'Daily Breakdown' : 'ملخص الأيام المسجّلة (Daily Breakdown)'}</h2><span class="stag en">TIR% / Avg ${u}</span></div>
+        <div class="dgrid">${d.days.length ? d.days.map(x => `<div class="dcard"><div style="font-size:10px;font-weight:700">${e ? WD_EN[x.w] : WD_AR[x.w]}</div><div class="en" style="font-size:9px;color:var(--mu)">${x.dt}</div><div class="en" style="font-size:14px;font-weight:800;color:${x.tir >= 70 ? 'var(--em)' : x.tir >= 60 ? 'var(--hi)' : 'var(--lo)'}">${x.tir}%</div><div class="en" style="font-size:9px;color:var(--i2)">Avg ${fv(x.avg)}</div><div class="en" style="font-size:8.5px;font-weight:700;margin-top:3px"><span style="color:var(--lo)">L:${x.low}</span> &nbsp;<span style="color:var(--hi)">H:${x.high}</span></div></div>`).join('') : `<div style="grid-column:1/-1;color:var(--mu);text-align:center;padding:12px">${e ? 'No daily data yet' : 'لا توجد أيام مسجلة بعد'}</div>`}</div>
+        <div class="sh"><h2 class="st"><span class="sbar"></span>${e ? 'Low & High Episodes Log' : 'سجل نوبات الهبوط والارتفاع (Episodes Log)'}</h2><span class="stag en">${d.episodes.length} ${e ? 'Events' : 'نوبة'}</span></div>
+        <table class="et"><thead><tr><th>${e ? 'Date' : 'اليوم'}</th><th>${e ? 'Time' : 'الوقت'}</th><th>${e ? 'Type' : 'التصنيف'}</th><th>${e ? 'Value' : 'القراءة'}</th><th>${e ? 'Duration' : 'المدة'}</th><th>${e ? 'Period' : 'الفترة'}</th></tr></thead>
+        <tbody>${d.episodes.length ? d.episodes.map(ep => `<tr><td><strong>${e ? WD_EN[ep.w] : WD_AR[ep.w]} ${ep.dt}</strong></td><td class="en">${ep.tm}</td><td>${epB(ep)}</td><td class="en" style="font-weight:800;color:${ep.low ? 'var(--lo)' : 'var(--hi)'}">${fv(ep.mg)} ${u}</td><td>${dur(ep.dur, e)}</td><td>${e ? P_EN[ep.p] : P_AR[ep.p]}</td></tr>`).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--mu);padding:14px">${e ? 'No low or high episodes recorded in this period' : 'لا توجد نوبات هبوط أو ارتفاع مسجلة في هذه الفترة'}</td></tr>`}</tbody></table>
+        <div class="dbox"><div style="font-size:10.5px;font-weight:700;margin-bottom:5px">${e ? 'Notes & Questions for Physician Visit' : 'ملاحظات وأسئلة لمناقشتها مع الطبيب في الزيارة القادمة'}</div><div class="dline"></div><div class="dline"></div><div class="dline"></div></div>
+        <div class="disc"><h4>${discT}</h4><p>${discB}</p></div>
+        <div class="foot"><span class="en">NIVO Smart CGM • Non-Diagnostic Companion Display Report</span><span class="en">Page 2 / 2</span></div>
+      </section>`;
+    }
+
+    window.addEventListener('hashchange', () => {
+      const parsed = decodeHash(window.location.hash);
+      if (parsed) { D = parsed; setU(D.unit); setL(D.lang); }
+    });
+    setU(U);
+    setL(L);
+  </script>
+</body>
+</html>
