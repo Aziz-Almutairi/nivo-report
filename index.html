@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <style>
     :root {
       --em: #14634F; --mint: #16A67F; --ms: #E9F7F3; --mb: #BCE7DA;
@@ -134,17 +135,26 @@
     .disc p { margin: 0; font-size: 9.3px; color: #475569; line-height: 1.45; }
     .foot { margin-top: 6px; display: flex; justify-content: space-between; font-size: 9px; color: #8492A6; }
 
-    /* Force A4 desktop proportions while exporting PDF via html2pdf on mobile */
-    body.pdf-export .wrap { padding: 0 !important; gap: 0 !important; width: 210mm !important; }
-    body.pdf-export .sheet {
-      width: 210mm !important; min-height: 295mm !important; padding: 9mm 10mm !important;
+    /* Clean full-opacity A4 stage behind loading overlay (zero RTL clipping, 100% opacity!) */
+    #pdfStage {
+      position: fixed; left: 0; top: 0; width: 794px; background: #fff;
+      z-index: 99990; opacity: 1; pointer-events: none;
+    }
+    #pdfOverlay {
+      position: fixed; inset: 0; z-index: 99999; background: rgba(15, 20, 25, 0.88);
+      color: #fff; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 10px; font-size: 15px; font-weight: 700;
+    }
+    #pdfStage .sheet {
+      width: 794px !important; min-height: 0 !important; height: auto !important;
+      padding: 32px 36px !important; margin: 0 !important;
       box-shadow: none !important; border-radius: 0 !important;
     }
-    body.pdf-export .kpis, body.pdf-export .patient-banner { grid-template-columns: repeat(4, 1fr) !important; }
-    body.pdf-export .patient-banner { grid-template-columns: 1.35fr 1fr 1fr 1fr !important; }
-    body.pdf-export .cols { grid-template-columns: 1.25fr 1fr !important; }
-    body.pdf-export .dgrid { grid-template-columns: repeat(7, 1fr) !important; }
-    body.pdf-export .tleg { grid-template-columns: repeat(5, 1fr) !important; }
+    #pdfStage .kpis { grid-template-columns: repeat(4, 1fr) !important; }
+    #pdfStage .patient-banner { grid-template-columns: 1.35fr 1fr 1fr 1fr !important; }
+    #pdfStage .cols { grid-template-columns: 1.25fr 1fr !important; }
+    #pdfStage .dgrid { grid-template-columns: repeat(7, 1fr) !important; }
+    #pdfStage .tleg { grid-template-columns: repeat(5, 1fr) !important; }
 
     @media (max-width: 820px) {
       .sheet { width: 100%; min-height: auto; padding: 13px; }
@@ -321,31 +331,71 @@
       draw();
     }
 
-    // Native Real PDF Generator (ZERO browser URL footer, ZERO iOS blank-page bug!)
+    // Bulletproof Per-Sheet A4 PDF Generator (Zero RTL clipping on iPhone 390px viewport!)
     async function downloadPdf() {
       const btn = document.getElementById('bPdf');
       const origTxt = btn.textContent;
-      if (typeof html2pdf === 'undefined') {
+      if (typeof html2canvas === 'undefined' || typeof jspdf === 'undefined') {
         window.print();
         return;
       }
       btn.disabled = true;
       btn.textContent = L === 'en' ? 'Generating PDF...' : 'جاري تجهيز الـ PDF...';
-      document.body.classList.add('pdf-export');
+
+      const stage = document.createElement('div');
+      stage.id = 'pdfStage';
+      stage.dir = document.documentElement.dir;
+      const overlay = document.createElement('div');
+      overlay.id = 'pdfOverlay';
+      overlay.textContent = L === 'en' ? 'Preparing A4 PDF Report...' : 'جاري تجهيز ملف الـ PDF بدقة A4...';
+      document.body.appendChild(stage);
+      document.body.appendChild(overlay);
+
       try {
-        const el = document.getElementById('root');
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        const sheets = Array.from(document.querySelectorAll('#root .sheet'));
+
+        for (let i = 0; i < sheets.length; i++) {
+          stage.innerHTML = '';
+          const clone = sheets[i].cloneNode(true);
+          stage.appendChild(clone);
+          // Let browser lay out the 794px A4 sheet cleanly before rasterizing
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+          const canvas = await html2canvas(clone, {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            backgroundColor: '#FFFFFF',
+            width: 794,
+            height: clone.scrollHeight,
+            windowWidth: 794,
+            windowHeight: clone.scrollHeight,
+            x: 0,
+            y: 0,
+            scrollX: 0,
+            scrollY: 0
+          });
+
+          if (i > 0) pdf.addPage();
+          const imgData = canvas.toDataURL('image/jpeg', 0.94);
+          let imgW = 210;
+          let imgH = (canvas.height * imgW) / canvas.width;
+          if (imgH > 297) {
+            const ratio = 297 / imgH;
+            imgH = 297;
+            imgW = 210 * ratio;
+          }
+          const xOff = (210 - imgW) / 2;
+          pdf.addImage(imgData, 'JPEG', xOff, 0, imgW, imgH);
+        }
+
         const fname = `NIVO_Glucose_Report_${D.daysWin}d.pdf`;
-        const opt = {
-          margin: 0,
-          filename: fname,
-          image: { type: 'jpeg', quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, logging: false, windowWidth: 794 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-          pagebreak: { mode: ['css', 'legacy'] }
-        };
-        const blob = await html2pdf().set(opt).from(el).outputPdf('blob');
+        const blob = pdf.output('blob');
         const file = new File([blob], fname, { type: 'application/pdf' });
-        // On iPhone/Android, open native Share Sheet so user can Save to Files or send to Doctor via WhatsApp!
+
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: 'NIVO Glucose Report' });
         } else {
@@ -353,12 +403,13 @@
           const a = document.createElement('a');
           a.href = url; a.download = fname;
           document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
         }
       } catch (err) {
         if (err && err.name !== 'AbortError') window.print();
       } finally {
-        document.body.classList.remove('pdf-export');
+        stage.remove();
+        overlay.remove();
         btn.disabled = false;
         btn.textContent = origTxt;
       }
