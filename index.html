@@ -177,15 +177,9 @@
 </head>
 <body>
   <div class="bar">
-    <div class="bg">
-      <div class="seg">
-        <button id="bBi" onclick="setL('bi')">ثنائي (عربي + EN)</button>
-        <button id="bEn" onclick="setL('en')">English</button>
-      </div>
-      <div class="seg">
-        <button id="bMg" onclick="setU('mg')">mg/dL</button>
-        <button id="bMm" onclick="setU('mmol')">mmol/L</button>
-      </div>
+    <div class="bg" style="font-weight:700;font-size:13px;letter-spacing:0.3px;">
+      <span style="color:#3BE4B5;">NIVO</span>
+      <span id="barSub" style="color:#CBD5E1;font-weight:500;font-size:12px;">تقرير متابعة السكر</span>
     </div>
     <div class="bg">
       <button class="btnp" onclick="downloadPdf()" id="bPdf">حفظ / مشاركة PDF</button>
@@ -318,20 +312,12 @@
       : { vl:'54',  lo:`54–${d.tLow-1}`, ir:`${d.tLow}–${d.tHigh}`, hi:`${d.tHigh+1}–250`, vh:'250', tl:String(d.tLow), th:String(d.tHigh) };
     const dur = (m, e) => { const h = Math.floor(m / 60), r = m % 60; return e ? (h ? `${h}h ${r}m` : `${r}m`) : (h ? `${h}س ${r}د` : `${r}د`); };
 
-    function setL(x) {
-      L = x;
-      document.documentElement.lang = x === 'en' ? 'en' : 'ar';
-      document.documentElement.dir  = x === 'en' ? 'ltr' : 'rtl';
-      document.getElementById('bBi').classList.toggle('on', x === 'bi');
-      document.getElementById('bEn').classList.toggle('on', x === 'en');
-      document.getElementById('bPdf').textContent = x === 'en' ? 'Save / Share PDF' : 'حفظ / مشاركة PDF';
-      document.getElementById('bPr').textContent  = x === 'en' ? 'Print' : 'طباعة';
-      draw();
-    }
-    function setU(x) {
-      U = x;
-      document.getElementById('bMg').classList.toggle('on', x === 'mg');
-      document.getElementById('bMm').classList.toggle('on', x === 'mmol');
+    function applyDeviceConfig() {
+      document.documentElement.lang = L === 'en' ? 'en' : 'ar';
+      document.documentElement.dir  = L === 'en' ? 'ltr' : 'rtl';
+      document.getElementById('barSub').textContent = L === 'en' ? 'Weekly Glucose Report' : 'تقرير متابعة السكر';
+      document.getElementById('bPdf').textContent   = L === 'en' ? 'Save / Share PDF' : 'حفظ / مشاركة PDF';
+      document.getElementById('bPr').textContent    = L === 'en' ? 'Print' : 'طباعة';
       draw();
     }
 
@@ -519,11 +505,11 @@
       const parsed = decodeHash(window.location.hash);
       if (parsed) {
         try { sessionStorage.setItem('nivo_last_hash', window.location.hash); } catch (_) {}
-        D = parsed; setU(D.unit); setL(D.lang);
+        D = parsed; L = D.lang || 'bi'; U = D.unit || 'mg';
+        applyDeviceConfig();
       }
     });
-    setU(U);
-    setL(L);
+    applyDeviceConfig();
   </script>
 </body>
 </html>
