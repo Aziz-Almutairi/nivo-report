@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NIVO — تقرير متابعة السكر الأسبوعي | Weekly Glucose Report</title>
+  <title>NIVO — Weekly Glucose Report | تقرير متابعة السكر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,8 +16,8 @@
       --in: #14634F; --ib: #ECF8F4;
       --hi: #C98A0B; --hb: #FEF8EC; --vh: #B85408;
       --ink: #14181F; --i2: #3F4756; --mu: #667085; --ln: #E3E8EF; --sf: #F7F9FB;
-      --fa: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
-      --fe: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      --fa: 'IBM Plex Sans Arabic', 'Inter', ui-sans-serif, system-ui, sans-serif;
+      --fe: 'Inter', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
     }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { margin: 0; background: #E8EEF2; color: var(--ink); font-family: var(--fa); font-size: 12.5px; line-height: 1.5; }
@@ -30,12 +30,11 @@
       justify-content: space-between; gap: 8px; box-shadow: 0 4px 18px rgba(0,0,0,0.22);
     }
     .bg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .seg { display: inline-flex; background: #1D242C; border-radius: 9px; padding: 3px; border: 1px solid #2D3744; }
-    .seg button {
-      border: 0; background: transparent; color: #CBD5E1; font-family: inherit;
-      font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+    .langsel {
+      border: 1px solid #334155; background: #1E293B; color: #F1F5F9;
+      font-family: var(--fe); font-size: 12px; font-weight: 600; padding: 7px 10px;
+      border-radius: 9px; cursor: pointer; outline: none;
     }
-    .seg button.on { background: #16A67F; color: #fff; }
     .btnp {
       border: 0; background: linear-gradient(135deg, #22C49A, #14634F); color: #fff;
       font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 15px;
@@ -82,14 +81,14 @@
       font-size: 9px; font-weight: 700;
     }
 
-    .sh { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 5px; }
+    .sh { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 5px; gap: 8px; }
     .st { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin: 0; }
-    .sbar { width: 4px; height: 14px; border-radius: 4px; background: var(--mint); display: inline-block; }
-    .stag { font-size: 9.5px; color: var(--mu); font-weight: 600; background: var(--sf); border: 1px solid var(--ln); padding: 2px 8px; border-radius: 999px; }
+    .sbar { width: 4px; height: 14px; border-radius: 4px; background: var(--mint); display: inline-block; flex-shrink: 0; }
+    .stag { font-size: 9.5px; color: var(--mu); font-weight: 600; background: var(--sf); border: 1px solid var(--ln); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 8px; }
     .kpi { border: 1px solid var(--ln); border-radius: 9px; padding: 8px 10px; break-inside: avoid; }
-    .kt { display: flex; justify-content: space-between; font-size: 10px; color: var(--mu); font-weight: 600; }
+    .kt { display: flex; justify-content: space-between; font-size: 10px; color: var(--mu); font-weight: 600; gap: 4px; }
     .kv { font-family: var(--fe); font-size: 20px; font-weight: 800; margin: 2px 0; line-height: 1.1; direction: ltr; text-align: start; }
     html[dir="rtl"] .kv { text-align: right; }
     .ku { font-size: 10.5px; font-weight: 600; color: var(--mu); }
@@ -100,13 +99,13 @@
     .tseg { display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--fe); font-size: 9.5px; font-weight: 700; }
     .tleg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
     .ti { background: var(--sf); border: 1px solid var(--ln); border-radius: 7px; padding: 4px 6px; }
-    .tit { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; }
+    .tit { display: flex; justify-content: space-between; font-size: 9.2px; font-weight: 700; gap: 3px; }
     .tir { font-family: var(--fe); font-size: 9px; color: var(--mu); display: block; direction: ltr; }
     .tig { font-size: 8.5px; color: #7A8699; display: block; }
 
     .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin-bottom: 8px; }
-    .aleg { display: flex; gap: 10px; font-size: 9px; color: #475569; margin-bottom: 3px; }
-    .trow { display: grid; grid-template-columns: 76px 1fr 44px; align-items: center; gap: 7px; margin-bottom: 5px; }
+    .aleg { display: flex; gap: 10px; font-size: 9px; color: #475569; margin-bottom: 3px; flex-wrap: wrap; }
+    .trow { display: grid; grid-template-columns: 84px 1fr 44px; align-items: center; gap: 7px; margin-bottom: 5px; }
     .ttr { height: 12px; background: #EEF2F6; border-radius: 999px; overflow: hidden; display: flex; }
     .peaks { margin-top: 5px; display: flex; flex-direction: column; gap: 4px; }
     .peak { padding: 4px 8px; border-radius: 7px; font-size: 10px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
@@ -141,7 +140,6 @@
     .disc p { margin: 0; font-size: 9.3px; color: #475569; line-height: 1.45; }
     .foot { margin-top: 6px; display: flex; justify-content: space-between; font-size: 9px; color: #8492A6; }
 
-    /* Clean full-opacity A4 stage behind loading overlay (zero RTL clipping, 100% opacity!) */
     #pdfStage {
       position: fixed; left: 0; top: 0; width: 794px; background: #fff;
       z-index: 99990; opacity: 1; pointer-events: none;
@@ -170,7 +168,6 @@
       .tleg { grid-template-columns: repeat(3, 1fr); }
     }
 
-    /* iOS Safari-safe @media print (NEVER flex + overflow:hidden on root sheet!) */
     @page { size: A4 portrait; margin: 6mm; }
     @media print {
       html, body { background: #fff !important; width: 100% !important; height: auto !important; overflow: visible !important; }
@@ -198,6 +195,7 @@
       <span id="barSub" style="color:#CBD5E1;font-weight:500;font-size:12px;">تقرير متابعة السكر</span>
     </div>
     <div class="bg">
+      <select class="langsel" id="langSel" aria-label="Report Language" onchange="setReportLang(this.value)"></select>
       <button class="btnp" onclick="downloadPdf()" id="bPdf">حفظ / مشاركة PDF</button>
       <button class="btns" onclick="window.print()" id="bPr">طباعة</button>
     </div>
@@ -208,49 +206,33 @@
   <script>
     const LOGO = `<svg viewBox="0 0 512 512" width="38" height="38"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="256" y1="84" x2="256" y2="428"><stop offset="0%" stop-color="#22C49A"/><stop offset="52%" stop-color="#15967B"/><stop offset="100%" stop-color="#0E6B62"/></linearGradient></defs><path d="M84,212V158a74,74 0 0 1 74-74H354a74,74 0 0 1 74,74v78q0,22-22,22H378c-24,0-30,88-54,88-18,0-26-22-34-42" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round"/><path d="M428,300v54a74,74 0 0 1-74,74H158a74,74 0 0 1-74-74V276q0-22 22-22h28c24,0 30-88 54-88 18,0 26,22 34,42" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round"/><path d="M256,196s-35,44-35,70a35,35 0 0 0 70,0c0-26-35-70-35-70z" fill="#14161A"/></svg>`;
     const WD   = `<svg viewBox="260 480 295 240" width="50" height="40"><path d="M278,612V494l58,80V494M366,494v80M392,494l28,80 28-80" fill="none" stroke="#14161A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="496" cy="534" rx="37" ry="40" fill="none" stroke="#14161A" stroke-width="16"/><path d="M533,622v26q0,22-22,22H344M468,670v-46" fill="none" stroke="#14161A" stroke-width="16" stroke-linecap="round"/><circle cx="396" cy="645" r="25" fill="none" stroke="#14161A" stroke-width="16"/><circle cx="303" cy="645" r="25" fill="none" stroke="#14161A" stroke-width="16"/><path d="M328,647v27c0,26-20,37-46,33" fill="none" stroke="#14161A" stroke-width="16" stroke-linecap="round"/><circle cx="533" cy="598" r="7.5" fill="#14161A"/><circle cx="458" cy="696" r="7.5" fill="#14161A"/><circle cx="478" cy="696" r="7.5" fill="#14161A"/><circle cx="396" cy="583" r="7.5" fill="#16A67F"/><circle cx="384" cy="600" r="7.5" fill="#16A67F"/><circle cx="408" cy="600" r="7.5" fill="#16A67F"/></svg>`;
-    const WD_AR = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-    const WD_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-    const MONS  = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    const P_AR  = ["الليل","الصباح","العصر","المساء"];
-    const P_EN  = ["Night","Morning","Afternoon","Evening"];
-    const P_HR  = ["12–6a","6–12p","12–6p","6–12a"];
+    const MONS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const P_HR = ["12–6a","6–12p","12–6p","6–12a"];
+
+    const I18N = {"ar":{"name":"العربية (AR)","rtl":true,"barSub":"تقرير متابعة السكر","btnPdf":"حفظ / مشاركة PDF","btnPr":"طباعة","genPdf":"جاري تجهيز الـ PDF...","prepPdf":"جاري تجهيز ملف الـ PDF بدقة A4...","title":"تقرير متابعة السكر ({d} أيام)","subtitle":"ملخص القراءات الأسبوعي • شاشة متابعة منزلية","period":"الفترة:","generated":"الإصدار:","patProfile":"اسم المريض والفئة","targetRange":"النطاق المستهدف","coverage":"تغطية القراءات","source":"مصدر البيانات","defaultUser":"مستخدم NIVO","metricsTitle":"المؤشرات الإحصائية (Clinical Metrics)","avg":"متوسط السكر","gmi":"المؤشر التقديري","gmiSub":"تقدير (المعيار 14ي)","cv":"التذبذب السكري","cvOk":"مستقر (≤ 36%)","cvHi":"متذبذب (> 36%)","episodes":"نوبات الفترة","lowW":"هبوط","highW":"ارتفاع","tirTitle":"توزيع الوقت في النطاقات ({std})","vLow":"هبوط حاد","lowTbr":"هبوط","inRange":"في النطاق","highTar":"ارتفاع","vHigh":"ارتفاع شديد","agpTitle":"الملف اليومي للسكر (24h AGP)","median":"الوسيط (Median)","todTitle":"حسب وقت اليوم","lowHigh":"هبوط / ارتفاع","pkLow":"ذروة الهبوط:","pkHigh":"ذروة الارتفاع:","noClusters":"لا توجد بؤر نوبات متكررة","insTitle":"قاعدة تحليل الأنماط والملاحظات التوعوية","matched":"حالات","dailyTitle":"ملخص الأيام المسجّلة (Daily Breakdown)","noDaily":"لا توجد أيام مسجلة بعد","epLogTitle":"سجل نوبات الهبوط والارتفاع (Episodes Log)","epLogCont":"تابع سجل نوبات الهبوط والارتفاع","eventsW":"نوبة","colDate":"اليوم","colTime":"الوقت","colType":"التصنيف","colVal":"القراءة","colDur":"المدة","colPer":"الفترة","noEp":"لا توجد نوبات هبوط أو ارتفاع مسجلة في هذه الفترة","notesTitle":"ملاحظات وأسئلة لمناقشتها مع الطبيب في الزيارة القادمة","pageOf":"صفحة {p} / {t}","hUnit":"س","mUnit":"د","wd":["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],"tod":["الليل","الصباح","العصر","المساء"],"profiles":["البالغون","كبار السن / عالي الخطورة","الحوامل — النوع الأول (T1D)","الحوامل — النوع الثاني / سكري الحمل (GDM)","الأطفال واليافعون","نطاق مخصّص (بإشراف الطبيب)"],"discT":"تنبيه طبي وتنظيمي مهم — إخلاء مسؤولية (Medical Disclaimer)","discB":"هذا التقرير مُعدّ لأغراض عرض البيانات والمتابعة المنزلية فقط، ولا يُعد تقييماً أو تشخيصاً طبياً ولا يُغني عن استشارة الطبيب المختص. جهاز NIVO (نيڤو) هو شاشة عرض مساعدة ثانوية فقط، وقد تخضع القراءات للفارق الزمني للحساس (Lag Time) أو تأخر الاتصال ولا تحل محل جهاز القياس الرئيسي أو فحص الدم. يجب مراجعة الطبيب المختص وعدم الاعتماد على هذا التقرير لتحديد أو تعديل جرعات الأنسولين. النطاقات المرجعية استرشادية وفق معايير ADA العامة.","rCollectB":"جاري التجميع","rCollectT":"بانتظار تجمع قراءات كافية في الأرشيف","rCollectP":"أبقِ جهاز NIVO متصلاً لتجميع قراءات الأسبوع تلقائياً.","rL2B":"أولوية للمراجعة","rL2T":"رصد هبوط من المستوى الثاني (< {vl} {u})","rL2P":"سُجّلت قراءات دون {vl} {u} بنسبة {pct}% (الأدنى {min} {u}). الهدف المرجعي لفئة «{prof}» وفق {std} هو {goal}. يُنصح بعرض التوقيت على الطبيب.","rOldB":"سلامة الهبوط","rOldT":"تجاوز وقت الهبوط هدف فئة كبار السن (TBR {tbr}%)","rOldP":"لفئة «{prof}» توصي معايير ADA / ATTD بأن يكون إجمالي الهبوط دون 1%. يُنصح بمراجعة السجل مع الطبيب.","rNocB":"نمط ليلي","rNocT":"تكرار الهبوط خلال فترة الليل (12ص – 6ص)","rNocP":"تكررت نوبات الهبوط أثناء ساعات النوم ({n} نوبات). توثيق هذا النمط يساعد الطبيب في تقييم استقرار السكر الليلي.","rTarB":"ارتفاع متكرر","rTarT":"ارتفاع الوقت فوق النطاق (TAR {tar}%)","rTarP":"قضت القراءات {tar}% فوق {th} {u} (منها {vh}% فوق {vhv} {u}) وذروتها في فترة «{pk}». المرجع لفئة «{prof}» وفق {std} هو أقل من {goal}%.","rCvB":"تذبذب ملحوظ","rCvT":"ارتفاع معامل التذبذب السكري (CV = {cv}%)","rCvP":"تجاوز التذبذب الحد المستقر وفق {std} (≤ {goal}%) مما يعكس تبايناً ملحوظاً بين الصعود والهبوط. يُستحسن مناقشته مع الطبيب.","rOkB":"مؤشر مستقر","rOkT":"استقرار ممتاز ضمن النطاق (TIR {tir}% | CV {cv}%)","rOkP":"حققت القراءات {cmp} {goal}% داخل النطاق المستهدف ({ir} {u}) مع انخفاض الهبوط واستقرار التذبذب وفق {std} لفئة «{prof}».","rCovB":"تغطية البيانات","rCovT":"تغطية جزئية للبيانات ({cov}% • {hrs} ساعة)","rCovP":"الأرشيف لا يزال يجمع قراءات الأسبوع بالكامل؛ يُراعى ذلك عند مراجعة النسب مع الطبيب.","rBalB":"ملخص عام","rBalT":"نمط أسبوعي متوازن","rBalP":"لم تُرصد بؤر خطر مرتفعة خلال الفترة؛ استمر في المتابعة الدورية مع الطبيب."},"en":{"name":"English (EN)","rtl":false,"barSub":"Weekly Glucose Report","btnPdf":"Save / Share PDF","btnPr":"Print","genPdf":"Generating PDF...","prepPdf":"Preparing A4 PDF Report...","title":"{d}-Day Glucose Report","subtitle":"Ambulatory Glucose Summary • Home Companion Display","period":"Period:","generated":"Generated:","patProfile":"Patient & Profile","targetRange":"Target Range","coverage":"Sensor Coverage","source":"Data Source","defaultUser":"NIVO User","metricsTitle":"Clinical Summary Metrics","avg":"Average","gmi":"Glucose Mgmt","gmiSub":"Est. (14d std)","cv":"Variability","cvOk":"Stable (≤36%)","cvHi":"High (>36%)","episodes":"Episodes","lowW":"Low","highW":"High","tirTitle":"Time in Ranges ({std})","vLow":"Very Low","lowTbr":"Low (TBR)","inRange":"In Range","highTar":"High (TAR)","vHigh":"Very High","agpTitle":"24-Hour Glucose Profile (AGP)","median":"Median","todTitle":"By Time of Day","lowHigh":"Low / High","pkLow":"Peak Lows:","pkHigh":"Peak Highs:","noClusters":"No episode clusters","insTitle":"Automated Pattern Insights","matched":"Matched","dailyTitle":"Daily Breakdown","noDaily":"No daily data yet","epLogTitle":"Low & High Episodes Log","epLogCont":"Episodes Log (Continued)","eventsW":"Events","colDate":"Date","colTime":"Time","colType":"Type","colVal":"Value","colDur":"Duration","colPer":"Period","noEp":"No low or high episodes recorded in this period","notesTitle":"Notes & Questions for Physician Visit","pageOf":"Page {p} / {t}","hUnit":"h","mUnit":"m","wd":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"tod":["Night","Morning","Afternoon","Evening"],"profiles":["Adults","Older / High-Risk","Pregnancy (Type 1)","Pregnancy (T2D / GDM)","Children & Youth","Custom Range (Physician)"],"discT":"IMPORTANT REGULATORY & MEDICAL DISCLAIMER","discB":"This report is for home-monitoring informational display only and is NOT a medical evaluation, diagnosis, or treatment plan. NIVO is a secondary companion display only; readings may be subject to sensor lag time or network latency and do not replace primary CGM or blood glucose testing. Always consult your physician before making any insulin or therapy decisions. Reference targets reflect general ADA Standards of Care.","rCollectB":"Collecting","rCollectT":"Waiting for archived readings","rCollectP":"Keep NIVO connected to build your 7-day summary.","rL2B":"High Priority","rL2T":"Level 2 Low Detected (< {vl} {u})","rL2P":"Readings below {vl} {u} were {pct}% (lowest {min} {u}). {std} target for {prof} is {goal}. Review these timestamps with your physician.","rOldB":"Hypo Safety","rOldT":"Time Below Range Exceeded Older/High-Risk Goal (TBR {tbr}%)","rOldP":"For {prof}, ATTD recommends TBR <1% to prioritize hypoglycemia safety. Please share this log with your physician.","rNocB":"Nocturnal Pattern","rNocT":"Recurring Nocturnal Lows (12–6 AM)","rNocP":"{n} overnight low episodes occurred. Sharing this pattern helps your care team evaluate nighttime stability.","rTarB":"Elevated TAR","rTarT":"Elevated Time Above Range (TAR {tar}%)","rTarP":"{tar}% above {th} {u} ({vh}% above {vhv} {u}), peaking in {pk}. Reference goal for {prof} ({std}) is TAR <{goal}%.","rCvB":"High Variability","rCvT":"Elevated Glycemic Variability (CV {cv}%)","rCvP":"CV exceeded the {std} ≤{goal}% stability reference, indicating wider swings between highs and lows. Discuss with your physician.","rOkB":"On Target","rOkT":"Strong Stability (TIR {tir}% | CV {cv}%)","rOkP":"Achieved {cmp}{goal}% Time in Range ({ir} {u}) with low hypoglycemia exposure and stable variability per {std} ({prof}).","rCovB":"Data Coverage","rCovT":"Partial Coverage ({cov}% • {hrs}h)","rCovP":"Archive is still accumulating full-week readings; interpret percentages accordingly with your physician.","rBalB":"Summary","rBalT":"Balanced Weekly Pattern","rBalP":"No major high-risk clusters detected; continue routine monitoring and physician follow-up."},"es":{"name":"Español (ES)","rtl":false,"barSub":"Informe semanal de glucosa","btnPdf":"Guardar / Compartir PDF","btnPr":"Imprimir","genPdf":"Generando PDF...","prepPdf":"Preparando informe PDF A4...","title":"Informe de glucosa ({d} días)","subtitle":"Resumen ambulatorio de glucosa • Pantalla auxiliar doméstica","period":"Período:","generated":"Generado:","patProfile":"Paciente y perfil","targetRange":"Rango objetivo","coverage":"Cobertura del sensor","source":"Fuente de datos","defaultUser":"Usuario NIVO","metricsTitle":"Métricas clínicas resumidas","avg":"Promedio","gmi":"Indicador GMI","gmiSub":"Est. (estándar 14d)","cv":"Variabilidad","cvOk":"Estable (≤36%)","cvHi":"Alta (>36%)","episodes":"Episodios","lowW":"Bajo","highW":"Alto","tirTitle":"Tiempo en rangos ({std})","vLow":"Muy bajo","lowTbr":"Bajo (TBR)","inRange":"En rango","highTar":"Alto (TAR)","vHigh":"Muy alto","agpTitle":"Perfil glucémico 24h (AGP)","median":"Mediana","todTitle":"Por hora del día","lowHigh":"Bajo / Alto","pkLow":"Pico bajos:","pkHigh":"Pico altos:","noClusters":"Sin acumulación de episodios","insTitle":"Análisis automático de patrones","matched":"Detectados","dailyTitle":"Desglose diario","noDaily":"Sin datos diarios aún","epLogTitle":"Registro de episodios bajos y altos","epLogCont":"Registro de episodios (cont.)","eventsW":"Eventos","colDate":"Fecha","colTime":"Hora","colType":"Tipo","colVal":"Valor","colDur":"Duración","colPer":"Período","noEp":"No se registraron episodios bajos o altos en este período","notesTitle":"Notas y preguntas para la visita médica","pageOf":"Página {p} / {t}","hUnit":"h","mUnit":"m","wd":["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],"tod":["Noche","Mañana","Tarde","Anochecer"],"profiles":["Adultos","Mayores / Alto riesgo","Embarazo (Tipo 1)","Embarazo (DT2 / DMG)","Niños y jóvenes","Rango personalizado (Médico)"],"discT":"AVISO MÉDICO Y REGULATORIO IMPORTANTE","discB":"Este informe es solo para visualización informativa en el hogar y NO constituye evaluación médica, diagnóstico ni plan de tratamiento. NIVO es únicamente una pantalla secundaria complementaria; las lecturas pueden tener retraso del sensor o de red y no sustituyen al monitor CGM principal ni a la prueba capilar. Consulte siempre a su médico antes de ajustar dosis de insulina o terapia. Los objetivos reflejan guías generales de la ADA.","rCollectB":"Recopilando","rCollectT":"Esperando lecturas archivadas","rCollectP":"Mantenga NIVO conectado para generar su resumen semanal.","rL2B":"Prioridad alta","rL2T":"Hipoglucemia nivel 2 detectada (< {vl} {u})","rL2P":"Las lecturas por debajo de {vl} {u} fueron {pct}% (mínimo {min} {u}). El objetivo {std} para {prof} es {goal}. Revise estos horarios con su médico.","rOldB":"Seguridad hipo","rOldT":"Tiempo bajo rango excede objetivo para mayores (TBR {tbr}%)","rOldP":"Para {prof}, ATTD recomienda TBR <1% para evitar hipoglucemias. Comparta este registro con su médico.","rNocB":"Patrón nocturno","rNocT":"Hipoglucemias nocturnas recurrentes (00–06h)","rNocP":"Se registraron {n} episodios nocturnos bajos. Compartir este patrón ayuda a su equipo médico a evaluar la estabilidad nocturna.","rTarB":"TAR elevado","rTarT":"Tiempo sobre rango elevado (TAR {tar}%)","rTarP":"{tar}% por encima de {th} {u} ({vh}% sobre {vhv} {u}), con pico en {pk}. El objetivo para {prof} ({std}) es TAR <{goal}%.","rCvB":"Alta variabilidad","rCvT":"Variabilidad glucémica elevada (CV {cv}%)","rCvP":"El CV superó el límite estable de {std} (≤{goal}%), indicando oscilaciones más amplias. Coméntelo con su médico.","rOkB":"En objetivo","rOkT":"Buena estabilidad (TIR {tir}% | CV {cv}%)","rOkP":"Se logró {cmp}{goal}% de tiempo en rango ({ir} {u}) con baja hipoglucemia y variabilidad estable según {std} ({prof}).","rCovB":"Cobertura","rCovT":"Cobertura parcial ({cov}% • {hrs}h)","rCovP":"El archivo aún está acumulando lecturas de la semana completa; interprete los porcentajes con su médico.","rBalB":"Resumen","rBalT":"Patrón semanal equilibrado","rBalP":"No se detectaron focos de alto riesgo; continúe el seguimiento habitual con su médico."},"de":{"name":"Deutsch (DE)","rtl":false,"barSub":"Wöchentlicher Glukosebericht","btnPdf":"PDF speichern / teilen","btnPr":"Drucken","genPdf":"PDF wird erstellt...","prepPdf":"A4-PDF-Bericht wird vorbereitet...","title":"{d}-Tage-Glukosebericht","subtitle":"Ambulantes Glukoseprofil • Sekundäres Heimdisplay","period":"Zeitraum:","generated":"Erstellt:","patProfile":"Patient & Profil","targetRange":"Zielbereich","coverage":"Sensor-Abdeckung","source":"Datenquelle","defaultUser":"NIVO-Nutzer","metricsTitle":"Klinische Kennzahlen","avg":"Durchschnitt","gmi":"Glukose-Mgmt","gmiSub":"Schätz. (14T Std.)","cv":"Variabilität","cvOk":"Stabil (≤36%)","cvHi":"Hoch (>36%)","episodes":"Episoden","lowW":"Niedrig","highW":"Hoch","tirTitle":"Zeit in Bereichen ({std})","vLow":"Sehr niedrig","lowTbr":"Niedrig (TBR)","inRange":"Im Ziel","highTar":"Hoch (TAR)","vHigh":"Sehr hoch","agpTitle":"24-Stunden-Glukoseprofil (AGP)","median":"Median","todTitle":"Nach Tageszeit","lowHigh":"Niedrig / Hoch","pkLow":"Spitze Niedrig:","pkHigh":"Spitze Hoch:","noClusters":"Keine Häufungen","insTitle":"Automatische Musteranalyse","matched":"Erkannt","dailyTitle":"Tagesübersicht","noDaily":"Noch keine Tagesdaten","epLogTitle":"Protokoll niedriger & hoher Episoden","epLogCont":"Episodenprotokoll (Forts.)","eventsW":"Ereignisse","colDate":"Datum","colTime":"Uhrzeit","colType":"Typ","colVal":"Wert","colDur":"Dauer","colPer":"Zeitraum","noEp":"Keine niedrigen oder hohen Episoden in diesem Zeitraum","notesTitle":"Notizen & Fragen für den Arztbesuch","pageOf":"Seite {p} / {t}","hUnit":"Std","mUnit":"Min","wd":["So","Mo","Di","Mi","Do","Fr","Sa"],"tod":["Nacht","Morgen","Nachmittag","Abend"],"profiles":["Erwachsene","Ältere / Hochrisiko","Schwangerschaft (Typ 1)","Schwangerschaft (Typ 2 / GDM)","Kinder & Jugendliche","Eigener Bereich (Arzt)"],"discT":"WICHTIGER MEDIZINISCHER & REGULATORISCHER HINWEIS","discB":"Dieser Bericht dient ausschließlich der häuslichen Informationsanzeige und stellt KEINE medizinische Bewertung, Diagnose oder Therapieempfehlung dar. NIVO ist nur ein sekundäres Begleitdisplay; Werte können Sensor- oder Netzwerkverzögerungen unterliegen und ersetzen kein primäres CGM- oder Blutzuckermessgerät. Konsultieren Sie vor jeder Insulin- oder Therapieänderung stets Ihren Arzt. Zielwerte entsprechen allgemeinen ADA-Richtlinien.","rCollectB":"Datensammlung","rCollectT":"Warten auf archivierte Messwerte","rCollectP":"Lassen Sie NIVO verbunden, um den 7-Tage-Bericht aufzubauen.","rL2B":"Hohe Priorität","rL2T":"Stufe-2-Unterzuckerung erkannt (< {vl} {u})","rL2P":"Werte unter {vl} {u} betrugen {pct}% (Tiefstwert {min} {u}). Zielwert ({std}) für {prof}: {goal}. Besprechen Sie diese Zeiten mit Ihrem Arzt.","rOldB":"Hypo-Sicherheit","rOldT":"Zeit unter Zielbereich überschritten (TBR {tbr}%)","rOldP":"Für {prof} empfiehlt ATTD TBR <1% zur Vermeidung von Unterzuckerungen. Teilen Sie das Protokoll mit Ihrem Arzt.","rNocB":"Nachtmuster","rNocT":"Wiederkehrende nächtliche Unterzuckerungen (00–06 Uhr)","rNocP":"{n} nächtliche niedrige Episoden traten auf. Dies hilft Ihrem Arzt bei der Beurteilung der Nachtstabilität.","rTarB":"Erhöhter TAR","rTarT":"Erhöhte Zeit über Zielbereich (TAR {tar}%)","rTarP":"{tar}% über {th} {u} ({vh}% über {vhv} {u}), Schwerpunkt: {pk}. Richtwert für {prof} ({std}): TAR <{goal}%.","rCvB":"Hohe Streuung","rCvT":"Erhöhte Glukosevariabilität (CV {cv}%)","rCvP":"CV überschritt den Stabilitätswert ({std} ≤{goal}%), was auf stärkere Schwankungen hinweist. Mit Ihrem Arzt besprechen.","rOkB":"Im Ziel","rOkT":"Gute Stabilität (TIR {tir}% | CV {cv}%)","rOkP":"{cmp}{goal}% Zeit im Zielbereich ({ir} {u}) bei niedriger Hypoglykämierate und stabiler Variabilität nach {std} ({prof}).","rCovB":"Abdeckung","rCovT":"Teilweise Datenabdeckung ({cov}% • {hrs}h)","rCovP":"Das Archiv sammelt noch vollständige Wochendaten; bitte mit Ihrem Arzt entsprechend bewerten.","rBalB":"Überblick","rBalT":"Ausgewogenes Wochenmuster","rBalP":"Keine kritischen Häufungen erkannt; Routinekontrolle und Arzttermine fortsetzen."},"fr":{"name":"Français (FR)","rtl":false,"barSub":"Rapport glycémique hebdomadaire","btnPdf":"Enregistrer / Partager PDF","btnPr":"Imprimer","genPdf":"Génération du PDF...","prepPdf":"Préparation du rapport PDF A4...","title":"Rapport glycémique ({d} jours)","subtitle":"Synthèse glycémique ambulatoire • Écran compagnon domestique","period":"Période :","generated":"Généré :","patProfile":"Patient et profil","targetRange":"Plage cible","coverage":"Couverture capteur","source":"Source des données","defaultUser":"Utilisateur NIVO","metricsTitle":"Indicateurs cliniques clés","avg":"Moyenne","gmi":"Indicateur GMI","gmiSub":"Est. (std 14j)","cv":"Variabilité","cvOk":"Stable (≤36%)","cvHi":"Élevée (>36%)","episodes":"Épisodes","lowW":"Bas","highW":"Élevé","tirTitle":"Temps dans les plages ({std})","vLow":"Très bas","lowTbr":"Bas (TBR)","inRange":"Dans la cible","highTar":"Élevé (TAR)","vHigh":"Très élevé","agpTitle":"Profil glycémique 24h (AGP)","median":"Médiane","todTitle":"Par moment de la journée","lowHigh":"Bas / Élevé","pkLow":"Pic bas :","pkHigh":"Pic élevé :","noClusters":"Aucun regroupement","insTitle":"Analyse automatique des tendances","matched":"Détectés","dailyTitle":"Détail par jour","noDaily":"Aucune donnée journalière","epLogTitle":"Journal des épisodes bas et élevés","epLogCont":"Journal des épisodes (suite)","eventsW":"Épisodes","colDate":"Date","colTime":"Heure","colType":"Type","colVal":"Valeur","colDur":"Durée","colPer":"Période","noEp":"Aucun épisode bas ou élevé enregistré sur cette période","notesTitle":"Notes et questions pour votre médecin","pageOf":"Page {p} / {t}","hUnit":"h","mUnit":"m","wd":["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],"tod":["Nuit","Matin","Après-midi","Soirée"],"profiles":["Adultes","Seniors / Haut risque","Grossesse (Type 1)","Grossesse (DT2 / Gest.)","Enfants et jeunes","Plage personnalisée (Médecin)"],"discT":"AVIS MÉDICAL ET RÉGLEMENTAIRE IMPORTANT","discB":"Ce rapport est uniquement destiné à l'affichage informatif à domicile et ne constitue PAS un avis médical, un diagnostic ni un plan de traitement. NIVO est un écran compagnon secondaire ; les valeurs peuvent présenter un décalage capteur ou réseau et ne remplacent pas votre CGM principal ni un contrôle capillaire. Consultez toujours votre médecin avant toute décision d'insuline ou de traitement. Les cibles reflètent les recommandations générales de l'ADA.","rCollectB":"Collecte","rCollectT":"En attente de mesures archivées","rCollectP":"Gardez NIVO connecté pour constituer votre bilan sur 7 jours.","rL2B":"Priorité élevée","rL2T":"Hypoglycémie niveau 2 détectée (< {vl} {u})","rL2P":"Les valeurs sous {vl} {u} représentent {pct}% (min {min} {u}). L'objectif {std} pour {prof} est {goal}. Examinez ces horaires avec votre médecin.","rOldB":"Sécurité hypo","rOldT":"Temps sous la cible dépassé (TBR {tbr}%)","rOldP":"Pour {prof}, l'ATTD recommande TBR <1% pour limiter les hypoglycémies. Partagez ce journal avec votre médecin.","rNocB":"Profil nocturne","rNocT":"Hypoglycémies nocturnes récurrentes (00h–06h)","rNocP":"{n} épisodes bas nocturnes ont été relevés. Ce schéma aide votre équipe soignante à évaluer la stabilité de nuit.","rTarB":"TAR élevé","rTarT":"Temps au-dessus de la cible élevé (TAR {tar}%)","rTarP":"{tar}% au-dessus de {th} {u} ({vh}% > {vhv} {u}), pic en {pk}. L'objectif pour {prof} ({std}) est TAR <{goal}%.","rCvB":"Forte variabilité","rCvT":"Variabilité glycémique élevée (CV {cv}%)","rCvP":"Le CV dépasse la référence de stabilité {std} (≤{goal}%), indiquant des variations marquées. À discuter avec votre médecin.","rOkB":"Dans la cible","rOkT":"Bonne stabilité (TIR {tir}% | CV {cv}%)","rOkP":"Objectif atteint ({cmp}{goal}% dans la cible {ir} {u}) avec faible exposition basse et variabilité stable selon {std} ({prof}).","rCovB":"Couverture","rCovT":"Couverture partielle ({cov}% • {hrs}h)","rCovP":"L'archive accumule encore les données complètes de la semaine ; interprétez les taux avec votre médecin.","rBalB":"Synthèse","rBalT":"Profil hebdomadaire équilibré","rBalP":"Aucun foyer de risque majeur détecté ; poursuivez le suivi habituel avec votre médecin."},"pt":{"name":"Português (PT)","rtl":false,"barSub":"Relatório semanal de glicose","btnPdf":"Salvar / Compartilhar PDF","btnPr":"Imprimir","genPdf":"Gerando PDF...","prepPdf":"Preparando relatório PDF A4...","title":"Relatório de glicose ({d} dias)","subtitle":"Resumo ambulatorial de glicose • Visor doméstico auxiliar","period":"Período:","generated":"Gerado:","patProfile":"Paciente e perfil","targetRange":"Faixa-alvo","coverage":"Cobertura do sensor","source":"Fonte de dados","defaultUser":"Usuário NIVO","metricsTitle":"Métricas clínicas resumidas","avg":"Média","gmi":"Indicador GMI","gmiSub":"Est. (padrão 14d)","cv":"Variabilidade","cvOk":"Estável (≤36%)","cvHi":"Alta (>36%)","episodes":"Episódios","lowW":"Baixo","highW":"Alto","tirTitle":"Tempo nas faixas ({std})","vLow":"Muito baixo","lowTbr":"Baixo (TBR)","inRange":"Na meta","highTar":"Alto (TAR)","vHigh":"Muito alto","agpTitle":"Perfil glicêmico 24h (AGP)","median":"Mediana","todTitle":"Por período do dia","lowHigh":"Baixo / Alto","pkLow":"Pico baixos:","pkHigh":"Pico altos:","noClusters":"Sem agrupamento de episódios","insTitle":"Análise automática de padrões","matched":"Identificados","dailyTitle":"Resumo diário","noDaily":"Sem dados diários ainda","epLogTitle":"Registro de episódios baixos e altos","epLogCont":"Registro de episódios (cont.)","eventsW":"Eventos","colDate":"Data","colTime":"Hora","colType":"Tipo","colVal":"Valor","colDur":"Duração","colPer":"Período","noEp":"Nenhum episódio baixo ou alto registrado neste período","notesTitle":"Notas e perguntas para a consulta médica","pageOf":"Página {p} / {t}","hUnit":"h","mUnit":"m","wd":["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],"tod":["Noite","Manhã","Tarde","Entardecer"],"profiles":["Adultos","Idosos / Alto risco","Gestação (Tipo 1)","Gestação (DM2 / DMG)","Crianças e jovens","Faixa personalizada (Médico)"],"discT":"AVISO MÉDICO E REGULATÓRIO IMPORTANTE","discB":"Este relatório destina-se apenas à visualização informativa doméstica e NÃO constitui avaliação médica, diagnóstico ou plano de tratamento. O NIVO é apenas um visor secundário auxiliar; leituras podem apresentar atraso do sensor ou da rede e não substituem o CGM principal nem o teste capilar. Consulte sempre seu médico antes de alterar insulina ou terapia. As metas refletem diretrizes gerais da ADA.","rCollectB":"Coletando","rCollectT":"Aguardando leituras arquivadas","rCollectP":"Mantenha o NIVO conectado para montar seu resumo semanal.","rL2B":"Alta prioridade","rL2T":"Hipoglicemia nível 2 detectada (< {vl} {u})","rL2P":"Leituras abaixo de {vl} {u} somaram {pct}% (mínimo {min} {u}). Meta {std} para {prof}: {goal}. Revise estes horários com seu médico.","rOldB":"Segurança hipo","rOldT":"Tempo abaixo da meta excedido (TBR {tbr}%)","rOldP":"Para {prof}, a ATTD recomenda TBR <1% para segurança contra hipoglicemias. Compartilhe este registro com seu médico.","rNocB":"Padrão noturno","rNocT":"Hipoglicemias noturnas recorrentes (00–06h)","rNocP":"Ocorreram {n} episódios baixos durante a noite. Compartilhar este padrão ajuda sua equipe médica a avaliar a estabilidade noturna.","rTarB":"TAR elevado","rTarT":"Tempo acima da meta elevado (TAR {tar}%)","rTarP":"{tar}% acima de {th} {u} ({vh}% acima de {vhv} {u}), com pico em {pk}. Meta para {prof} ({std}): TAR <{goal}%.","rCvB":"Alta variabilidade","rCvT":"Variabilidade glicêmica elevada (CV {cv}%)","rCvP":"O CV ultrapassou a referência estável {std} (≤{goal}%), indicando maiores oscilações. Discuta com seu médico.","rOkB":"Na meta","rOkT":"Boa estabilidade (TIR {tir}% | CV {cv}%)","rOkP":"Alcançou {cmp}{goal}% de tempo na meta ({ir} {u}) com baixa hipoglicemia e variabilidade estável conforme {std} ({prof}).","rCovB":"Cobertura","rCovT":"Cobertura parcial ({cov}% • {hrs}h)","rCovP":"O arquivo ainda está acumulando leituras da semana completa; interprete com seu médico.","rBalB":"Resumo","rBalT":"Padrão semanal equilibrado","rBalP":"Nenhum foco crítico detectado; mantenha o acompanhamento regular com seu médico."},"ru":{"name":"Русский (RU)","rtl":false,"barSub":"Еженедельный отчёт глюкозы","btnPdf":"Сохранить / Поделиться PDF","btnPr":"Печать","genPdf":"Создание PDF...","prepPdf":"Подготовка отчёта A4 PDF...","title":"Отчёт по глюкозе ({d} дн.)","subtitle":"Амбулаторный профиль глюкозы • Домашний дисплей","period":"Период:","generated":"Создан:","patProfile":"Пациент и профиль","targetRange":"Целевой диапазон","coverage":"Охват сенсора","source":"Источник данных","defaultUser":"Пользователь NIVO","metricsTitle":"Клинические показатели","avg":"Среднее","gmi":"Индекс GMI","gmiSub":"Оценка (станд. 14д)","cv":"Вариабельность","cvOk":"Стабильно (≤36%)","cvHi":"Высокая (>36%)","episodes":"Эпизоды","lowW":"Низк.","highW":"Выс.","tirTitle":"Время в диапазонах ({std})","vLow":"Очень низкий","lowTbr":"Низкий (TBR)","inRange":"В норме","highTar":"Высокий (TAR)","vHigh":"Очень высокий","agpTitle":"24-часовой профиль глюкозы (AGP)","median":"Медиана","todTitle":"По времени суток","lowHigh":"Низк. / Выс.","pkLow":"Пик снижений:","pkHigh":"Пик повышений:","noClusters":"Нет повторяющихся кластеров","insTitle":"Автоматический анализ паттернов","matched":"Найдено","dailyTitle":"Сводка по дням","noDaily":"Нет данных по дням","epLogTitle":"Журнал эпизодов гипо- и гипергликемии","epLogCont":"Журнал эпизодов (продолжение)","eventsW":"Событий","colDate":"Дата","colTime":"Время","colType":"Тип","colVal":"Значение","colDur":"Длит.","colPer":"Период","noEp":"Эпизоды снижения или повышения за период не зафиксированы","notesTitle":"Заметки и вопросы для визита к врачу","pageOf":"Стр. {p} / {t}","hUnit":"ч","mUnit":"м","wd":["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],"tod":["Ночь","Утро","День","Вечер"],"profiles":["Взрослые","Пожилые / Высокий риск","Беременность (СД1)","Беременность (СД2 / ГСД)","Дети и подростки","Свой диапазон (Врач)"],"discT":"ВАЖНОЕ МЕДИЦИНСКОЕ И РЕГУЛЯТОРНОЕ ПРЕДУПРЕЖДЕНИЕ","discB":"Данный отчёт предназначен исключительно для домашнего информационного отображения и НЕ является медицинским заключением, диагнозом или планом лечения. NIVO — вспомогательный дисплей; показания могут иметь задержку сенсора или сети и не заменяют основной CGM или глюкометр. Всегда консультируйтесь с врачом перед изменением доз инсулина. Целевые ориентиры основаны на общих стандартах ADA.","rCollectB":"Сбор данных","rCollectT":"Ожидание накопления данных","rCollectP":"Держите NIVO подключённым для формирования недельной сводки.","rL2B":"Высокий приоритет","rL2T":"Зафиксирована гипогликемия 2 ур. (< {vl} {u})","rL2P":"Значения ниже {vl} {u} составили {pct}% (мин. {min} {u}). Цель {std} для «{prof}»: {goal}. Обсудите эти эпизоды с врачом.","rOldB":"Риск гипо","rOldT":"Превышено время ниже цели (TBR {tbr}%)","rOldP":"Для «{prof}» ATTD рекомендует TBR <1% для снижения риска гипогликемии. Покажите журнал врачу.","rNocB":"Ночной паттерн","rNocT":"Повторяющиеся ночные снижения (00–06)","rNocP":"Зафиксировано {n} ночных эпизодов снижения. Это поможет врачу оценить стабильность глюкозы ночью.","rTarB":"Высокий TAR","rTarT":"Повышенное время выше цели (TAR {tar}%)","rTarP":"{tar}% выше {th} {u} ({vh}% выше {vhv} {u}), пик в период «{pk}». Цель для «{prof}» ({std}): TAR <{goal}%.","rCvB":"Вариабельность","rCvT":"Повышенная вариабельность (CV {cv}%)","rCvP":"CV превысил ориентир стабильности {std} (≤{goal}%), что указывает на более широкие колебания. Обсудите с врачом.","rOkB":"В норме","rOkT":"Хорошая стабильность (TIR {tir}% | CV {cv}%)","rOkP":"Достигнуто {cmp}{goal}% времени в целевом диапазоне ({ir} {u}) при низкой доле гипогликемий по стандарту {std} ({prof}).","rCovB":"Охват данных","rCovT":"Частичный охват ({cov}% • {hrs}ч)","rCovP":"Архив ещё собирает полную неделю данных; учитывайте это при анализе с врачом.","rBalB":"Итог","rBalT":"Сбалансированный недельный профиль","rBalP":"Критических скоплений эпизодов не выявлено; продолжайте плановое наблюдение у врача."},"tr":{"name":"Türkçe (TR)","rtl":false,"barSub":"Haftalık Glukoz Raporu","btnPdf":"PDF Kaydet / Paylaş","btnPr":"Yazdır","genPdf":"PDF hazırlanıyor...","prepPdf":"A4 PDF Raporu hazırlanıyor...","title":"{d} Günlük Glukoz Raporu","subtitle":"Ambulatuvar Glukoz Özeti • Ev Tipi Yardımcı Ekran","period":"Dönem:","generated":"Oluşturulma:","patProfile":"Hasta ve Profil","targetRange":"Hedef Aralık","coverage":"Sensör Kapsamı","source":"Veri Kaynağı","defaultUser":"NIVO Kullanıcısı","metricsTitle":"Klinik Özet Göstergeleri","avg":"Ortalama","gmi":"Tahmini GMI","gmiSub":"Tahm. (14g std)","cv":"Değişkenlik","cvOk":"Dengeli (≤36%)","cvHi":"Yüksek (>36%)","episodes":"Ataklar","lowW":"Düşük","highW":"Yüksek","tirTitle":"Aralıklarda Geçen Süre ({std})","vLow":"Çok Düşük","lowTbr":"Düşük (TBR)","inRange":"Hedefte","highTar":"Yüksek (TAR)","vHigh":"Çok Yüksek","agpTitle":"24 Saatlik Glukoz Profili (AGP)","median":"Medyan","todTitle":"Günün Saatlerine Göre","lowHigh":"Düşük / Yüksek","pkLow":"Düşüş Zirvesi:","pkHigh":"Yükseliş Zirvesi:","noClusters":"Tekrarlayan atak kümesi yok","insTitle":"Otomatik Örüntü Analizi","matched":"Tespit","dailyTitle":"Günlük Dağılım","noDaily":"Henüz günlük veri yok","epLogTitle":"Düşük ve Yüksek Atak Kayıtları","epLogCont":"Atak Kayıtları (Devamı)","eventsW":"Atak","colDate":"Tarih","colTime":"Saat","colType":"Tür","colVal":"Değer","colDur":"Süre","colPer":"Zaman","noEp":"Bu dönemde kayıtlı düşük veya yüksek atak yok","notesTitle":"Doktor Ziyareti İçin Notlar ve Sorular","pageOf":"Sayfa {p} / {t}","hUnit":"s","mUnit":"dk","wd":["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"],"tod":["Gece","Sabah","Öğleden Sonra","Akşam"],"profiles":["Yetişkinler","Yaşlı / Yüksek Risk","Gebelik (Tip 1)","Gebelik (Tip 2 / GDM)","Çocuklar ve Gençler","Özel Aralık (Doktor)"],"discT":"ÖNEMLİ TIBBİ VE YASAL UYARI","discB":"Bu rapor yalnızca evde bilgilendirme amaçlı görüntüleme içindir ve tıbbi değerlendirme, teşhis veya tedavi planı DEĞİLDİR. NIVO yalnızca ikincil bir yardımcı ekrandır; ölçümlerde sensör veya ağ gecikmesi olabilir ve ana CGM ya da kan şekeri ölçüm cihazının yerini almaz. İnsülin veya tedavi kararları öncesinde daima doktorunuza danışın. Referans hedefler genel ADA kılavuzlarını yansıtır.","rCollectB":"Veri Toplanıyor","rCollectT":"Arşivlenmiş ölçümler bekleniyor","rCollectP":"7 günlük özetin oluşması için NIVO'yu bağlı tutun.","rL2B":"Yüksek Öncelik","rL2T":"Seviye 2 Düşüklük Tespit Edildi (< {vl} {u})","rL2P":"{vl} {u} altındaki ölçümler %{pct} (en düşük {min} {u}). {prof} için {std} hedefi {goal}. Bu saatleri doktorunuzla inceleyin.","rOldB":"Hipo Güvenliği","rOldT":"Hedef altı süre sınırı aşıldı (TBR %{tbr})","rOldP":"{prof} için ATTD, hipoglisemi güvenliği adına TBR <%1 önerir. Bu kaydı doktorunuzla paylaşın.","rNocB":"Gece Örüntüsü","rNocT":"Tekrarlayan Gece Düşüşleri (00–06)","rNocP":"Gece boyunca {n} düşük atak kaydedildi. Bu örüntüyü paylaşmak doktorunuzun gece dengesini değerlendirmesine yardımcı olur.","rTarB":"Yüksek TAR","rTarT":"Hedef Üstü Süre Yüksek (TAR %{tar})","rTarP":"%{tar} süre {th} {u} üzerinde (%{vh} süre {vhv} {u} üzerinde), zirve: {pk}. {prof} ({std}) için hedef TAR <%{goal}.","rCvB":"Yüksek Dalgalanma","rCvT":"Glisemik Değişkenlik Yüksek (CV %{cv})","rCvP":"CV değeri {std} ≤%{goal} denge referansını aştı. Bu dalgalanmayı doktorunuzla görüşün.","rOkB":"Hedefte","rOkT":"Güçlü Denge (TIR %{tir} | CV %{cv})","rOkP":"{std} ({prof}) kriterlerine göre düşük hipoglisemi ve dengeli değişkenlikle {cmp}%{goal} hedefte süre ({ir} {u}) sağlandı.","rCovB":"Veri Kapsamı","rCovT":"Kısmi Kapsam (%{cov} • {hrs}s)","rCovP":"Arşiv henüz tam haftalık veriyi topluyor; yüzdeleri doktorunuzla buna göre değerlendirin.","rBalB":"Özet","rBalT":"Dengeli Haftalık Örüntü","rBalP":"Büyük bir risk kümesi tespit edilmedi; rutin takibe ve doktor kontrollerine devam edin."},"it":{"name":"Italiano (IT)","rtl":false,"barSub":"Referto glicemico settimanale","btnPdf":"Salva / Condividi PDF","btnPr":"Stampa","genPdf":"Generazione PDF...","prepPdf":"Preparazione referto PDF A4...","title":"Referto glicemia ({d} giorni)","subtitle":"Profilo glicemico ambulatoriale • Display domestico ausiliario","period":"Periodo:","generated":"Generato:","patProfile":"Paziente e profilo","targetRange":"Intervallo target","coverage":"Copertura sensore","source":"Fonte dati","defaultUser":"Utente NIVO","metricsTitle":"Metriche cliniche di sintesi","avg":"Media","gmi":"Indicatore GMI","gmiSub":"Stima (std 14g)","cv":"Variabilità","cvOk":"Stabile (≤36%)","cvHi":"Alta (>36%)","episodes":"Episodi","lowW":"Basso","highW":"Alto","tirTitle":"Tempo negli intervalli ({std})","vLow":"Molto basso","lowTbr":"Basso (TBR)","inRange":"In target","highTar":"Alto (TAR)","vHigh":"Molto alto","agpTitle":"Profilo glicemico 24h (AGP)","median":"Mediana","todTitle":"Per fascia oraria","lowHigh":"Basso / Alto","pkLow":"Picco bassi:","pkHigh":"Picco alti:","noClusters":"Nessun accumulo di episodi","insTitle":"Analisi automatica dei pattern","matched":"Rilevati","dailyTitle":"Dettaglio giornaliero","noDaily":"Nessun dato giornaliero","epLogTitle":"Registro episodi bassi e alti","epLogCont":"Registro episodi (continua)","eventsW":"Eventi","colDate":"Data","colTime":"Ora","colType":"Tipo","colVal":"Valore","colDur":"Durata","colPer":"Fascia","noEp":"Nessun episodio basso o alto registrato in questo periodo","notesTitle":"Note e domande per la visita medica","pageOf":"Pagina {p} / {t}","hUnit":"h","mUnit":"m","wd":["Dom","Lun","Mar","Mer","Gio","Ven","Sab"],"tod":["Notte","Mattina","Pomeriggio","Sera"],"profiles":["Adulti","Anziani / Alto rischio","Gravidanza (Tipo 1)","Gravidanza (DT2 / GDM)","Bambini e giovani","Intervallo pers. (Medico)"],"discT":"AVVISO MEDICO E NORMATIVO IMPORTANTE","discB":"Questo referto ha esclusivamente scopo informativo domestico e NON costituisce valutazione medica, diagnosi o piano terapeutico. NIVO è solo un display secondario ausiliario; i valori possono risentire del ritardo del sensore o di rete e non sostituiscono il CGM principale né il glucometro capillare. Consultare sempre il medico prima di modificare insulina o terapia. Gli obiettivi riflettono le linee guida generali ADA.","rCollectB":"Raccolta","rCollectT":"In attesa di letture archiviate","rCollectP":"Mantieni NIVO connesso per creare il riepilogo settimanale.","rL2B":"Alta priorità","rL2T":"Ipoglicemia livello 2 rilevata (< {vl} {u})","rL2P":"Valori sotto {vl} {u}: {pct}% (minimo {min} {u}). Obiettivo {std} per {prof}: {goal}. Condividi questi orari col medico.","rOldB":"Sicurezza ipo","rOldT":"Tempo sotto target superato (TBR {tbr}%)","rOldP":"Per {prof}, ATTD raccomanda TBR <1% per la sicurezza ipoglicemica. Condividi il registro col medico.","rNocB":"Pattern notturno","rNocT":"Ipoglicemie notturne ricorrenti (00–06)","rNocP":"Registrati {n} episodi bassi notturni. Condividere questo schema aiuta il medico a valutare la stabilità notturna.","rTarB":"TAR elevato","rTarT":"Tempo sopra target elevato (TAR {tar}%)","rTarP":"{tar}% sopra {th} {u} ({vh}% > {vhv} {u}), picco in {pk}. Obiettivo {prof} ({std}): TAR <{goal}%.","rCvB":"Alta variabilità","rCvT":"Variabilità glicemica elevata (CV {cv}%)","rCvP":"Il CV supera il riferimento stabile {std} (≤{goal}%), indicando oscillazioni ampie. Discutine con il medico.","rOkB":"In target","rOkT":"Buona stabilità (TIR {tir}% | CV {cv}%)","rOkP":"Raggiunto {cmp}{goal}% nel target ({ir} {u}) con bassa ipoglicemia e variabilità stabile secondo {std} ({prof}).","rCovB":"Copertura","rCovT":"Copertura parziale ({cov}% • {hrs}h)","rCovP":"L'archivio sta ancora raccogliendo l'intera settimana; interpretare le percentuali con il medico.","rBalB":"Riepilogo","rBalT":"Andamento settimanale equilibrato","rBalP":"Nessun focolaio critico rilevato; proseguire il monitoraggio abituale e le visite mediche."},"nl":{"name":"Nederlands (NL)","rtl":false,"barSub":"Wekelijks glucoserapport","btnPdf":"PDF opslaan / delen","btnPr":"Afdrukken","genPdf":"PDF genereren...","prepPdf":"A4 PDF-rapport voorbereiden...","title":"Glucoserapport ({d} dagen)","subtitle":"Ambulant glucoseprofiel • Secundair thuisdisplay","period":"Periode:","generated":"Gemaakt:","patProfile":"Patiënt & profiel","targetRange":"Doelbereik","coverage":"Sensordekking","source":"Gegevensbron","defaultUser":"NIVO-gebruiker","metricsTitle":"Klinische kernwaarden","avg":"Gemiddelde","gmi":"GMI-indicator","gmiSub":"Schat. (14d std)","cv":"Variabiliteit","cvOk":"Stabiel (≤36%)","cvHi":"Hoog (>36%)","episodes":"Episodes","lowW":"Laag","highW":"Hoog","tirTitle":"Tijd in bereiken ({std})","vLow":"Zeer laag","lowTbr":"Laag (TBR)","inRange":"Binnen bereik","highTar":"Hoog (TAR)","vHigh":"Zeer hoog","agpTitle":"24-uurs glucoseprofiel (AGP)","median":"Mediaan","todTitle":"Per dagdeel","lowHigh":"Laag / Hoog","pkLow":"Piek laag:","pkHigh":"Piek hoog:","noClusters":"Geen episodeclusters","insTitle":"Automatische patroonanalyse","matched":"Gevonden","dailyTitle":"Dagelijks overzicht","noDaily":"Nog geen daggegevens","epLogTitle":"Logboek lage & hoge episodes","epLogCont":"Logboek episodes (vervolg)","eventsW":"Events","colDate":"Datum","colTime":"Tijd","colType":"Type","colVal":"Waarde","colDur":"Duur","colPer":"Dagdeel","noEp":"Geen lage of hoge episodes geregistreerd in deze periode","notesTitle":"Notities & vragen voor uw arts","pageOf":"Pagina {p} / {t}","hUnit":"u","mUnit":"m","wd":["Zo","Ma","Di","Wo","Do","Vr","Za"],"tod":["Nacht","Ochtend","Middag","Avond"],"profiles":["Volwassenen","Ouderen / Hoog risico","Zwangerschap (Type 1)","Zwangerschap (T2D / GDM)","Kinderen & jeugd","Aangepast bereik (Arts)"],"discT":"BELANGRIJKE MEDISCHE EN WETTELIJKE DISCLAIMER","discB":"Dit rapport is uitsluitend bedoeld voor informatieve weergave thuis en is GEEN medische beoordeling, diagnose of behandelplan. NIVO is alleen een secundair hulpscherm; metingen kunnen sensor- of netwerkvertraging hebben en vervangen geen primaire CGM of vingerprikmeting. Raadpleeg altijd uw arts voordat u insuline of therapie aanpast. Referentiedoelen volgen algemene ADA-richtlijnen.","rCollectB":"Verzamelen","rCollectT":"Wachten op gearchiveerde metingen","rCollectP":"Houd NIVO verbonden om uw 7-daags overzicht op te bouwen.","rL2B":"Hoge prioriteit","rL2T":"Niveau 2 hypo gedetecteerd (< {vl} {u})","rL2P":"Metingen onder {vl} {u} waren {pct}% (laagste {min} {u}). {std}-doel voor {prof}: {goal}. Bespreek deze tijdstippen met uw arts.","rOldB":"Hypo-veiligheid","rOldT":"Tijd onder bereik overschreden (TBR {tbr}%)","rOldP":"Voor {prof} adviseert ATTD TBR <1% om hypo's te voorkomen. Deel dit logboek met uw arts.","rNocB":"Nachtpatroon","rNocT":"Terugkerende nachtelijke hypo's (00–06u)","rNocP":"{n} lage episodes tijdens de nacht. Dit helpt uw zorgteam om de nachtelijke stabiliteit te beoordelen.","rTarB":"Verhoogde TAR","rTarT":"Verhoogde tijd boven bereik (TAR {tar}%)","rTarP":"{tar}% boven {th} {u} ({vh}% > {vhv} {u}), piek in {pk}. Richtwaarde voor {prof} ({std}): TAR <{goal}%.","rCvB":"Hoge variabiliteit","rCvT":"Verhoogde glucosevariabiliteit (CV {cv}%)","rCvP":"CV overschreed de {std} ≤{goal}% stabiliteitsgrens. Bespreek deze schommelingen met uw arts.","rOkB":"Op doel","rOkT":"Sterke stabiliteit (TIR {tir}% | CV {cv}%)","rOkP":"{cmp}{goal}% binnen doelbereik ({ir} {u}) met lage hypo-blootstelling en stabiele variabiliteit volgens {std} ({prof}).","rCovB":"Dekking","rCovT":"Gedeeltelijke dekking ({cov}% • {hrs}u)","rCovP":"Het archief verzamelt nog een volledige week; interpreteer de percentages samen met uw arts.","rBalB":"Overzicht","rBalT":"Evenwichtig weekpatroon","rBalP":"Geen grote risicoclusters gevonden; zet reguliere controle en artsbezoeken voort."},"pl":{"name":"Polski (PL)","rtl":false,"barSub":"Tygodniowy raport glukozy","btnPdf":"Zapisz / Udostępnij PDF","btnPr":"Drukuj","genPdf":"Generowanie PDF...","prepPdf":"Przygotowanie raportu A4 PDF...","title":"Raport glukozy ({d} dni)","subtitle":"Ambulatoryjny profil glukozy • Domowy ekran pomocniczy","period":"Okres:","generated":"Wygenerowano:","patProfile":"Pacjent i profil","targetRange":"Zakres docelowy","coverage":"Pokrycie sensora","source":"Źródło danych","defaultUser":"Użytkownik NIVO","metricsTitle":"Podsumowanie wskaźników klinicznych","avg":"Średnia","gmi":"Wskaźnik GMI","gmiSub":"Szac. (std 14d)","cv":"Zmienność","cvOk":"Stabilna (≤36%)","cvHi":"Wysoka (>36%)","episodes":"Epizody","lowW":"Niskie","highW":"Wysokie","tirTitle":"Czas w zakresach ({std})","vLow":"Bardzo niski","lowTbr":"Niski (TBR)","inRange":"W zakresie","highTar":"Wysoki (TAR)","vHigh":"Bardzo wysoki","agpTitle":"Dobowy profil glukozy 24h (AGP)","median":"Mediana","todTitle":"Według pory dnia","lowHigh":"Niskie / Wysokie","pkLow":"Szczyt niskich:","pkHigh":"Szczyt wysokich:","noClusters":"Brak skupisk epizodów","insTitle":"Automatyczna analiza wzorców","matched":"Wykryto","dailyTitle":"Podsumowanie dzienne","noDaily":"Brak danych dziennych","epLogTitle":"Dziennik epizodów niskich i wysokich","epLogCont":"Dziennik epizodów (cd.)","eventsW":"Zdarzeń","colDate":"Data","colTime":"Godzina","colType":"Typ","colVal":"Wartość","colDur":"Czas","colPer":"Pora dnia","noEp":"Brak zapisanych epizodów niskich lub wysokich w tym okresie","notesTitle":"Notatki i pytania na wizytę lekarską","pageOf":"Strona {p} / {t}","hUnit":"g","mUnit":"m","wd":["Nd","Pn","Wt","Śr","Cz","Pt","Sb"],"tod":["Noc","Rano","Popołudnie","Wieczór"],"profiles":["Dorośli","Seniorzy / Wysokie ryzyko","Ciąża (Typ 1)","Ciąża (T2D / GDM)","Dzieci i młodzież","Zakres własny (Lekarz)"],"discT":"WAŻNE ZASTRZEŻENIE MEDYCZNE I PRAWNE","discB":"Ten raport służy wyłącznie do domowego podglądu informacyjnego i NIE stanowi oceny medycznej, diagnozy ani planu leczenia. NIVO jest wyłącznie dodatkowym ekranem pomocniczym; odczyty mogą podlegać opóźnieniu sensora lub sieci i nie zastępują głównego systemu CGM ani glukometru. Przed zmianą dawek insuliny lub terapii zawsze skonsultuj się z lekarzem. Cele opierają się na ogólnych wytycznych ADA.","rCollectB":"Zbieranie danych","rCollectT":"Oczekiwanie na zarchiwizowane odczyty","rCollectP":"Pozostaw NIVO podłączone, aby zbudować podsumowanie 7-dniowe.","rL2B":"Wysoki priorytet","rL2T":"Wykryto hipoglikemię 2. st. (< {vl} {u})","rL2P":"Odczyty poniżej {vl} {u} wyniosły {pct}% (min. {min} {u}). Cel {std} dla «{prof}»: {goal}. Omów te godziny z lekarzem.","rOldB":"Bezpieczeństwo hipo","rOldT":"Przekroczony czas poniżej celu (TBR {tbr}%)","rOldP":"Dla «{prof}» ATTD zaleca TBR <1%, aby ograniczyć ryzyko hipoglikemii. Udostępnij dziennik lekarzowi.","rNocB":"Wzorzec nocny","rNocT":"Powtarzające się spadki nocne (00–06)","rNocP":"Wystąpiło {n} nocnych epizodów niskich. Udostępnienie wzorca pomoże lekarzowi ocenić stabilność w nocy.","rTarB":"Podwyższony TAR","rTarT":"Podwyższony czas powyżej zakresu (TAR {tar}%)","rTarP":"{tar}% powyżej {th} {u} ({vh}% > {vhv} {u}), szczyt: {pk}. Cel dla «{prof}» ({std}): TAR <{goal}%.","rCvB":"Duża zmienność","rCvT":"Podwyższona zmienność glikemii (CV {cv}%)","rCvP":"CV przekroczył próg stabilności {std} (≤{goal}%), wskazując większe wahania. Omów to z lekarzem.","rOkB":"W normie","rOkT":"Dobra stabilność (TIR {tir}% | CV {cv}%)","rOkP":"Osiągnięto {cmp}{goal}% czasu w zakresie ({ir} {u}) przy niskiej hipoglikemii i stabilnej zmienności wg {std} ({prof}).","rCovB":"Pokrycie danych","rCovT":"Częściowe pokrycie ({cov}% • {hrs}g)","rCovP":"Archiwum nadal gromadzi pełny tydzień odczytów; uwzględnij to z lekarzem.","rBalB":"Podsumowanie","rBalT":"Zrównoważony profil tygodniowy","rBalP":"Nie wykryto istotnych skupisk ryzyka; kontynuuj rutynowe monitorowanie i wizyty lekarskie."}};
+    const LANG_ORDER = ['ar','en','es','de','fr','pt','ru','tr','it','nl','pl'];
 
     // Clinical Patient Profiles (ADA Standards of Care / ATTD 2019 / ISPAD 2022)
     const PROFILES = [
-      {
-        ar: "البالغون", en: "Adults", std: "ADA / ATTD",
-        tirGoal: 70, tirCmp: "≥", tbrGoal: 4, vLowGoal: 1, tarGoal: 25, vHighGoal: 5, cvGoal: 36,
-        gVl: "ADA <1%", gLo: "TBR <4%", gIn: "ADA ≥70%", gHi: "TAR <25%", gVh: "ADA <5%"
-      },
-      {
-        ar: "كبار السن / عالي الخطورة", en: "Older / High-Risk", std: "ADA / ATTD",
-        tirGoal: 50, tirCmp: ">", tbrGoal: 1, vLowGoal: 0, tarGoal: 50, vHighGoal: 10, cvGoal: 36,
-        gVl: "ATTD 0%", gLo: "TBR <1%", gIn: "ATTD >50%", gHi: "TAR <50%", gVh: "ATTD <10%"
-      },
-      {
-        ar: "الحوامل — النوع الأول (T1D)", en: "Pregnancy (Type 1)", std: "ADA / ATTD Pregnancy",
-        tirGoal: 70, tirCmp: ">", tbrGoal: 4, vLowGoal: 1, tarGoal: 25, vHighGoal: null, cvGoal: 36,
-        gVl: "ATTD <1%", gLo: "TBR <4%", gIn: "ATTD >70%", gHi: "TAR <25%", gVh: "—"
-      },
-      {
-        ar: "الحوامل — النوع الثاني / سكري الحمل (GDM)", en: "Pregnancy (T2D / GDM)", std: "ADA / ATTD Pregnancy",
-        tirGoal: 70, tirCmp: ">", tbrGoal: 4, vLowGoal: 1, tarGoal: 25, vHighGoal: null, cvGoal: 36,
-        gVl: "ATTD <1%", gLo: "TBR <4%", gIn: "ATTD >70%*", gHi: "TAR <25%", gVh: "—"
-      },
-      {
-        ar: "الأطفال واليافعون", en: "Children & Youth", std: "ISPAD / ADA",
-        tirGoal: 70, tirCmp: "≥", tbrGoal: 4, vLowGoal: 1, tarGoal: 25, vHighGoal: 5, cvGoal: 36,
-        gVl: "ISPAD <1%", gLo: "TBR <4%", gIn: "ISPAD ≥70%", gHi: "TAR <25%", gVh: "ISPAD <5%"
-      },
-      {
-        ar: "نطاق مخصّص (بإشراف الطبيب)", en: "Custom Range (Physician)", std: "Custom / ADA Ref",
-        tirGoal: 70, tirCmp: "≥", tbrGoal: 4, vLowGoal: 1, tarGoal: 25, vHighGoal: 5, cvGoal: 36,
-        gVl: "Ref <1%", gLo: "Ref <4%", gIn: "Custom", gHi: "Ref <25%", gVh: "Ref <5%"
-      }
+      { std:"ADA / ATTD",           tirGoal:70, tirCmp:"≥", tbrGoal:4, vLowGoal:1, tarGoal:25, vHighGoal:5,    cvGoal:36, gVl:"ADA <1%",   gLo:"TBR <4%",  gIn:"ADA ≥70%",  gHi:"TAR <25%", gVh:"ADA <5%"   },
+      { std:"ADA / ATTD",           tirGoal:50, tirCmp:">", tbrGoal:1, vLowGoal:0, tarGoal:50, vHighGoal:10,   cvGoal:36, gVl:"ATTD 0%",   gLo:"TBR <1%",  gIn:"ATTD >50%", gHi:"TAR <50%", gVh:"ATTD <10%" },
+      { std:"ADA / ATTD Pregnancy", tirGoal:70, tirCmp:">", tbrGoal:4, vLowGoal:1, tarGoal:25, vHighGoal:null, cvGoal:36, gVl:"ATTD <1%",  gLo:"TBR <4%",  gIn:"ATTD >70%", gHi:"TAR <25%", gVh:"—"         },
+      { std:"ADA / ATTD Pregnancy", tirGoal:70, tirCmp:">", tbrGoal:4, vLowGoal:1, tarGoal:25, vHighGoal:null, cvGoal:36, gVl:"ATTD <1%",  gLo:"TBR <4%",  gIn:"ATTD >70%*",gHi:"TAR <25%", gVh:"—"         },
+      { std:"ISPAD / ADA",          tirGoal:70, tirCmp:"≥", tbrGoal:4, vLowGoal:1, tarGoal:25, vHighGoal:5,    cvGoal:36, gVl:"ISPAD <1%", gLo:"TBR <4%",  gIn:"ISPAD ≥70%",gHi:"TAR <25%", gVh:"ISPAD <5%" },
+      { std:"Custom / ADA Ref",     tirGoal:70, tirCmp:"≥", tbrGoal:4, vLowGoal:1, tarGoal:25, vHighGoal:5,    cvGoal:36, gVl:"Ref <1%",   gLo:"Ref <4%",  gIn:"Custom",    gHi:"Ref <25%", gVh:"Ref <5%"   }
     ];
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function fmtTpl(str, vars) {
+      return String(str).replace(/\{(\w+)\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
+    }
+    function normLang(code) {
+      const c = String(code || '').toLowerCase().trim();
+      if (c === 'a' || c === 'bi' || c === 'ar') return 'ar';
+      if (c === 'e' || c === 'en') return 'en';
+      return I18N[c] ? c : 'en';
     }
 
     const B64U = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -267,7 +249,6 @@
           v = (v * 64) + idx;
         }
         if (v < 0) continue;
-        // Bit layout (30 bits): [rel5m:14][mgOff:9][dur5m:6][isLow:1]
         const isLow = (v & 1) === 1;
         const dur5m = (v >>> 1) & 0x3F;
         const mg    = ((v >>> 7) & 0x1FF) + 20;
@@ -280,10 +261,7 @@
           w: dt.getUTCDay(),
           dt: `${dt.getUTCDate()} ${MONS[dt.getUTCMonth()]}`,
           tm: `${String(h12).padStart(2,'0')}:${String(mm).padStart(2,'0')} ${hh >= 12 ? 'PM' : 'AM'}`,
-          mg,
-          dur: Math.max(5, dur5m * 5),
-          low: isLow,
-          p: period
+          mg, dur: Math.max(5, dur5m * 5), low: isLow, p: period
         });
       }
       return out;
@@ -313,7 +291,6 @@
 
       let episodes = [];
       if (isV2) {
-        // v2 packs episodes as "<YYYYMMDD>:<5-char Base64URL per episode>"
         const epField = p[26] || '';
         const sep = epField.indexOf(':');
         if (sep === 8) episodes = decodeEpV2(epField.slice(9), epField.slice(0, 8));
@@ -337,7 +314,7 @@
       const profile = Math.max(0, Math.min(5, Number(p[31] || 0) || 0));
 
       return {
-        lang: p[1] === 'e' ? 'en' : 'bi',
+        lang: normLang(p[1]),
         unit: p[2] === 'l' ? 'mmol' : 'mg',
         daysWin: num(3) || 7, tLow: num(4) || 70, tHigh: num(5) || 180,
         totalPts: num(6), hours: num(7), covPct: num(8),
@@ -349,14 +326,12 @@
         agpMed, agpP25, agpP75, days, episodes,
         range: (p[27] || `${num(3) || 7} Days`).replace('..', ' – '),
         gen: (p[28] || '').replace('_', ' • '),
-        source,
-        patient,
-        profile
+        source, patient, profile
       };
     }
 
     const DEMO_DATA = {
-      lang: 'bi', unit: 'mg', daysWin: 7, tLow: 70, tHigh: 180,
+      lang: 'ar', unit: 'mg', daysWin: 7, tLow: 70, tHigh: 180,
       totalPts: 1855, hours: 162, covPct: 96, avgMg: 124, gmiPct: 6.3, cvPct: 29,
       minMg: 62, maxMg: 212, vLowPct: 0, lowPct: 3, inPct: 81, highPct: 16, vHighPct: 0,
       lowEp: 2, highEp: 4, pLow: [1,1,0,0], pHigh: [0,1,1,2],
@@ -381,7 +356,6 @@
       range: "16 Dec – 22 Dec 2026", gen: "Preview Mode", source: "NIVO Demo Preview", patient: "NIVO User", profile: 0
     };
 
-    // Persist decoded payload in sessionStorage so iOS print/reload NEVER loses data!
     function loadPayload() {
       const fromHash = decodeHash(window.location.hash);
       if (fromHash) {
@@ -399,7 +373,7 @@
     }
 
     let D = loadPayload();
-    let L = D.lang || 'bi';
+    let L = normLang(D.lang);
     let U = D.unit || 'mg';
 
     const fv = (m) => U === 'mmol' ? (m / 18.0182).toFixed(1) : String(Math.round(m));
@@ -407,19 +381,34 @@
     const th = (d) => U === 'mmol'
       ? { vl:'3.0', lo:`3.0–${((d.tLow-1)/18.0182).toFixed(1)}`, ir:`${(d.tLow/18.0182).toFixed(1)}–${(d.tHigh/18.0182).toFixed(1)}`, hi:`${((d.tHigh+1)/18.0182).toFixed(1)}–13.9`, vh:'13.9', tl:(d.tLow/18.0182).toFixed(1), th:(d.tHigh/18.0182).toFixed(1) }
       : { vl:'54',  lo:`54–${d.tLow-1}`, ir:`${d.tLow}–${d.tHigh}`, hi:`${d.tHigh+1}–250`, vh:'250', tl:String(d.tLow), th:String(d.tHigh) };
-    const dur = (m, e) => { const h = Math.floor(m / 60), r = m % 60; return e ? (h ? `${h}h ${r}m` : `${r}m`) : (h ? `${h}س ${r}د` : `${r}د`); };
+    const dur = (m, S) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h}${S.hUnit} ${r}${S.mUnit}` : `${r}${S.mUnit}`; };
+
+    function populateLangSelect() {
+      const sel = document.getElementById('langSel');
+      if (!sel.options.length) {
+        sel.innerHTML = LANG_ORDER.map(c => `<option value="${c}">${I18N[c].name}</option>`).join('');
+      }
+      sel.value = L;
+    }
+
+    function setReportLang(code) {
+      L = normLang(code);
+      applyDeviceConfig();
+    }
 
     function applyDeviceConfig() {
-      document.documentElement.lang = L === 'en' ? 'en' : 'ar';
-      document.documentElement.dir  = L === 'en' ? 'ltr' : 'rtl';
-      document.getElementById('barSub').textContent = L === 'en' ? 'Weekly Glucose Report' : 'تقرير متابعة السكر';
-      document.getElementById('bPdf').textContent   = L === 'en' ? 'Save / Share PDF' : 'حفظ / مشاركة PDF';
-      document.getElementById('bPr').textContent    = L === 'en' ? 'Print' : 'طباعة';
+      const S = I18N[L] || I18N.en;
+      populateLangSelect();
+      document.documentElement.lang = L;
+      document.documentElement.dir  = S.rtl ? 'rtl' : 'ltr';
+      document.getElementById('barSub').textContent = S.barSub;
+      document.getElementById('bPdf').textContent   = S.btnPdf;
+      document.getElementById('bPr').textContent    = S.btnPr;
       draw();
     }
 
-    // Bulletproof Per-Sheet A4 PDF Generator (Zero RTL clipping on iPhone 390px viewport!)
     async function downloadPdf() {
+      const S = I18N[L] || I18N.en;
       const btn = document.getElementById('bPdf');
       const origTxt = btn.textContent;
       if (typeof html2canvas === 'undefined' || typeof jspdf === 'undefined') {
@@ -427,14 +416,14 @@
         return;
       }
       btn.disabled = true;
-      btn.textContent = L === 'en' ? 'Generating PDF...' : 'جاري تجهيز الـ PDF...';
+      btn.textContent = S.genPdf;
 
       const stage = document.createElement('div');
       stage.id = 'pdfStage';
       stage.dir = document.documentElement.dir;
       const overlay = document.createElement('div');
       overlay.id = 'pdfOverlay';
-      overlay.textContent = L === 'en' ? 'Preparing A4 PDF Report...' : 'جاري تجهيز ملف الـ PDF بدقة A4...';
+      overlay.textContent = S.prepPdf;
       document.body.appendChild(stage);
       document.body.appendChild(overlay);
 
@@ -448,22 +437,12 @@
           stage.innerHTML = '';
           const clone = sheets[i].cloneNode(true);
           stage.appendChild(clone);
-          // Let browser lay out the 794px A4 sheet cleanly before rasterizing
           await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
           const canvas = await html2canvas(clone, {
-            scale: 2,
-            useCORS: true,
-            logging: false,
-            backgroundColor: '#FFFFFF',
-            width: 794,
-            height: clone.scrollHeight,
-            windowWidth: 794,
-            windowHeight: clone.scrollHeight,
-            x: 0,
-            y: 0,
-            scrollX: 0,
-            scrollY: 0
+            scale: 2, useCORS: true, logging: false, backgroundColor: '#FFFFFF',
+            width: 794, height: clone.scrollHeight, windowWidth: 794, windowHeight: clone.scrollHeight,
+            x: 0, y: 0, scrollX: 0, scrollY: 0
           });
 
           if (i > 0) pdf.addPage();
@@ -472,14 +451,13 @@
           let imgH = (canvas.height * imgW) / canvas.width;
           if (imgH > 297) {
             const ratio = 297 / imgH;
-            imgH = 297;
-            imgW = 210 * ratio;
+            imgH = 297; imgW = 210 * ratio;
           }
           const xOff = (210 - imgW) / 2;
           pdf.addImage(imgData, 'JPEG', xOff, 0, imgW, imgH);
         }
 
-        const fname = `NIVO_Glucose_Report_${D.daysWin}d.pdf`;
+        const fname = `NIVO_Glucose_Report_${D.daysWin}d_${L.toUpperCase()}.pdf`;
         const blob = pdf.output('blob');
         const file = new File([blob], fname, { type: 'application/pdf' });
 
@@ -495,14 +473,12 @@
       } catch (err) {
         if (err && err.name !== 'AbortError') window.print();
       } finally {
-        stage.remove();
-        overlay.remove();
-        btn.disabled = false;
-        btn.textContent = origTxt;
+        stage.remove(); overlay.remove();
+        btn.disabled = false; btn.textContent = origTxt;
       }
     }
 
-    function svgAgp(d, e, T) {
+    function svgAgp(d, S, T) {
       const W = 370, H = 138, pL = 32, pR = 10, pT = 8, pB = 20, pw = W - pL - pR, ph = H - pT - pB;
       const yOf = v => pT + ph - ((Math.min(300, Math.max(40, v)) - 40) / 260) * ph;
       const n = Math.max(2, d.agpMed.length), xOf = i => pL + (i / (n - 1)) * pw;
@@ -510,7 +486,7 @@
       const band = [...d.agpP75.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`),
                     ...d.agpP25.slice().reverse().map((v, r) => `${xOf(n - 1 - r).toFixed(1)},${yOf(v).toFixed(1)}`)].join(' ');
       const yH = yOf(d.tHigh), yL = yOf(d.tLow);
-      return `<div class="aleg"><span><i style="display:inline-block;width:9px;height:6px;background:rgba(20,99,79,.24);border-radius:2px"></i> 25–75% IQR</span><span><i style="display:inline-block;width:11px;height:2px;background:#14634F;vertical-align:middle"></i> ${e ? 'Median' : 'الوسيط (Median)'}</span><span class="en">${T.ir}</span></div>
+      return `<div class="aleg"><span><i style="display:inline-block;width:9px;height:6px;background:rgba(20,99,79,.24);border-radius:2px"></i> 25–75% IQR</span><span><i style="display:inline-block;width:11px;height:2px;background:#14634F;vertical-align:middle"></i> ${S.median}</span><span class="en">${T.ir}</span></div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">
         <rect x="${pL}" y="${yH.toFixed(1)}" width="${pw}" height="${(yL - yH).toFixed(1)}" fill="#16A67F" fill-opacity=".11"/>
         <rect x="${pL}" y="${yL.toFixed(1)}" width="${pw}" height="${(pT + ph - yL).toFixed(1)}" fill="#C4253F" fill-opacity=".06"/>
@@ -524,65 +500,62 @@
       </svg>`;
     }
 
-    function rules(d, e, T, prof) {
+    function rules(d, S, T, prof, profLabel) {
       const u = us(), out = [];
       const pkH = d.pHigh.indexOf(Math.max(...d.pHigh));
       const tbr = d.lowPct + d.vLowPct;
       const tar = d.highPct + d.vHighPct;
       if (d.totalPts === 0) {
-        out.push({ s:'sinfo', b:e?'Collecting':'جاري التجميع', t:e?'Waiting for archived readings':'بانتظار تجمع قراءات كافية في الأرشيف', p:e?'Keep NIVO connected to build your 7-day summary.':'أبقِ جهاز NIVO متصلاً لتجميع قراءات الأسبوع تلقائياً.' });
+        out.push({ s:'sinfo', b:S.rCollectB, t:S.rCollectT, p:S.rCollectP });
         return out;
       }
       if (d.vLowPct >= Math.max(1, prof.vLowGoal) || (d.minMg > 0 && d.minMg < 54)) {
-        const vlTargetEn = prof.vLowGoal === 0 ? '0%' : `< ${prof.vLowGoal}%`;
-        const vlTargetAr = prof.vLowGoal === 0 ? '<span class="en">0%</span>' : `أقل من <span class="en">${prof.vLowGoal}%</span>`;
-        out.push({ s:'shigh', b:e?'High Priority':'أولوية للمراجعة | High Priority', t:e?`Level 2 Low Detected (< ${T.vl} ${u})`:`رصد هبوط من المستوى الثاني (<span class="en">Level 2 Low &lt; ${T.vl} ${u}</span>)`, p:e?`Readings below ${T.vl} ${u} were ${d.vLowPct}% (lowest ${fv(d.minMg)} ${u}). ${prof.std} target for ${prof.en} is ${vlTargetEn}. Review these timestamps with your physician.`:`تم تسجيل قراءات دون <span class="en">${T.vl} ${u}</span> بنسبة <span class="en">${d.vLowPct}%</span> (أدنى قراءة <span class="en">${fv(d.minMg)} ${u}</span>). الهدف المرجعي لفئة «${prof.ar}» وفق <span class="en">${prof.std}</span> هو ${vlTargetAr}. يُنصح بعرض التوقيت على الطبيب.` });
+        const vlGoal = prof.vLowGoal === 0 ? '<span class="en">0%</span>' : `<span class="en">&lt;${prof.vLowGoal}%</span>`;
+        out.push({ s:'shigh', b:S.rL2B, t:fmtTpl(S.rL2T, {vl:`<span class="en">${T.vl}</span>`, u}), p:fmtTpl(S.rL2P, {vl:`<span class="en">${T.vl}</span>`, u, pct:`<span class="en">${d.vLowPct}</span>`, min:`<span class="en">${fv(d.minMg)}</span>`, prof:profLabel, std:`<span class="en">${prof.std}</span>`, goal:vlGoal}) });
       } else if (d.profile === 1 && tbr >= 1) {
-        out.push({ s:'shigh', b:e?'Hypo Safety':'سلامة الهبوط | Older/HR', t:e?`Time Below Range Exceeded Older/High-Risk Goal (TBR ${tbr}%)`:`تجاوز وقت الهبوط هدف فئة كبار السن (<span class="en">TBR ${tbr}%</span>)`, p:e?`For Older / High-Risk patients, ATTD recommends TBR <1% (< ${T.tl} ${u}) to prioritize hypoglycemia safety. Please share this log with your physician.`:`لفئة «${prof.ar}» توصي معايير <span class="en">ADA / ATTD</span> بأن يكون إجمالي الهبوط دون <span class="en">1%</span> لتقليل مخاطر الهبوط. يُنصح بمراجعة السجل مع الطبيب.` });
+        out.push({ s:'shigh', b:S.rOldB, t:fmtTpl(S.rOldT, {tbr}), p:fmtTpl(S.rOldP, {prof:profLabel}) });
       }
       if (d.pLow[0] >= 2)
-        out.push({ s:'shigh', b:e?'Nocturnal Pattern':'نمط ليلي | Nocturnal', t:e?'Recurring Nocturnal Lows (12–6 AM)':'تكرار الهبوط خلال فترة الليل (12ص – 6ص)', p:e?`${d.pLow[0]} overnight low episodes occurred. Sharing this pattern helps your care team evaluate nighttime stability.`:`تكررت نوبات الهبوط أثناء ساعات النوم (${d.pLow[0]} نوبات). توثيق هذا النمط يساعد الطبيب في تقييم استقرار السكر الليلي.` });
+        out.push({ s:'shigh', b:S.rNocB, t:S.rNocT, p:fmtTpl(S.rNocP, {n:d.pLow[0]}) });
       if (tar > prof.tarGoal)
-        out.push({ s:'smed', b:e?'Elevated TAR':'ارتفاع متكرر | Elevated TAR', t:e?`Elevated Time Above Range (TAR ${tar}%)`:`ارتفاع الوقت فوق النطاق (<span class="en">TAR ${tar}%</span>)`, p:e?`${tar}% above ${T.th} ${u} (${d.vHighPct}% above ${T.vh} ${u}), peaking in ${P_EN[pkH]}. Reference goal for ${prof.en} (${prof.std}) is TAR <${prof.tarGoal}%.`:`قضت القراءات <span class="en">${tar}%</span> فوق <span class="en">${T.th} ${u}</span> (منها <span class="en">${d.vHighPct}%</span> فوق <span class="en">${T.vh} ${u}</span>) وذروتها في فترة «${P_AR[pkH]}». المرجع لفئة «${prof.ar}» وفق <span class="en">${prof.std}</span> هو أقل من <span class="en">${prof.tarGoal}%</span>.` });
+        out.push({ s:'smed', b:S.rTarB, t:fmtTpl(S.rTarT, {tar}), p:fmtTpl(S.rTarP, {tar:`<span class="en">${tar}</span>`, th:`<span class="en">${T.th}</span>`, u, vh:`<span class="en">${d.vHighPct}</span>`, vhv:`<span class="en">${T.vh}</span>`, pk:S.tod[pkH], prof:profLabel, std:`<span class="en">${prof.std}</span>`, goal:`<span class="en">${prof.tarGoal}</span>`}) });
       if (d.cvPct > prof.cvGoal)
-        out.push({ s:'smed', b:e?'High Variability':'تذبذب ملحوظ | High CV', t:e?`Elevated Glycemic Variability (CV ${d.cvPct}%)`:`ارتفاع معامل التذبذب السكري (<span class="en">CV = ${d.cvPct}%</span>)`, p:e?`CV exceeded the ${prof.std} ≤${prof.cvGoal}% stability reference, indicating wider swings between highs and lows. Discuss with your physician.`:`تجاوز التذبذب الحد المستقر وفق <span class="en">${prof.std}</span> (<span class="en">≤ ${prof.cvGoal}%</span>) مما يعكس تبايناً ملحوظاً بين الصعود والهبوط. يُستحسن مناقشته مع الطبيب.` });
+        out.push({ s:'smed', b:S.rCvB, t:fmtTpl(S.rCvT, {cv:d.cvPct}), p:fmtTpl(S.rCvP, {std:`<span class="en">${prof.std}</span>`, goal:`<span class="en">${prof.cvGoal}</span>`}) });
       if (d.inPct >= prof.tirGoal && tbr < prof.tbrGoal && d.cvPct <= prof.cvGoal)
-        out.push({ s:'sok', b:e?'On Target':'مؤشر مستقر | On Target', t:e?`Strong Stability (TIR ${d.inPct}% | CV ${d.cvPct}%)`:`استقرار ممتاز ضمن النطاق (<span class="en">TIR ${d.inPct}% | CV ${d.cvPct}%</span>)`, p:e?`Achieved ${prof.tirCmp}${prof.tirGoal}% Time in Range (${T.ir} ${u}) with low hypoglycemia exposure and stable variability per ${prof.std} (${prof.en}).`:`حققت القراءات <span class="en">${prof.tirCmp} ${prof.tirGoal}%</span> داخل النطاق المستهدف (<span class="en">${T.ir} ${u}</span>) مع انخفاض الهبوط واستقرار التذبذب وفق <span class="en">${prof.std}</span> لفئة «${prof.ar}».` });
+        out.push({ s:'sok', b:S.rOkB, t:fmtTpl(S.rOkT, {tir:d.inPct, cv:d.cvPct}), p:fmtTpl(S.rOkP, {cmp:`<span class="en">${prof.tirCmp}</span>`, goal:`<span class="en">${prof.tirGoal}</span>`, ir:`<span class="en">${T.ir}</span>`, u, std:`<span class="en">${prof.std}</span>`, prof:profLabel}) });
       if (d.covPct < 70)
-        out.push({ s:'sinfo', b:e?'Data Coverage':'تغطية البيانات', t:e?`Partial Coverage (${d.covPct}% • ${d.hours}h)`:`تغطية جزئية للبيانات (${d.covPct}% • ${d.hours} ساعة)`, p:e?'Archive is still accumulating full-week readings; interpret percentages accordingly with your physician.':'الأرشيف لا يزال يجمع قراءات الأسبوع بالكامل؛ يُراعى ذلك عند مراجعة النسب مع الطبيب.' });
+        out.push({ s:'sinfo', b:S.rCovB, t:fmtTpl(S.rCovT, {cov:d.covPct, hrs:d.hours}), p:S.rCovP });
       if (!out.length)
-        out.push({ s:'sok', b:e?'Summary':'ملخص عام', t:e?'Balanced Weekly Pattern':'نمط أسبوعي متوازن', p:e?'No major high-risk clusters detected; continue routine monitoring and physician follow-up.':'لم تُرصد بؤر خطر مرتفعة خلال الفترة؛ استمر في المتابعة الدورية مع الطبيب.' });
+        out.push({ s:'sok', b:S.rBalB, t:S.rBalT, p:S.rBalP });
       return out.slice(0, 4);
     }
 
     function draw() {
-      const d = D, e = L === 'en', T = th(d), u = us();
+      const d = D, S = I18N[L] || I18N.en, T = th(d), u = us();
       const prof = PROFILES[d.profile] || PROFILES[0];
-      const patName = esc(d.patient || (e ? 'NIVO User' : 'مستخدم NIVO'));
-      const tar = d.highPct + d.vHighPct, tbr = d.lowPct + d.vLowPct, ins = rules(d, e, T, prof);
+      const profLabel = S.profiles[d.profile] || S.profiles[0];
+      const patName = esc(d.patient || S.defaultUser);
+      const tar = d.highPct + d.vHighPct, tbr = d.lowPct + d.vLowPct;
+      const ins = rules(d, S, T, prof, profLabel);
       const mxP = Math.max(1, ...[0,1,2,3].map(i => (d.pLow[i]||0) + (d.pHigh[i]||0)));
       const pkL = d.pLow.indexOf(Math.max(...d.pLow)), pkH = d.pHigh.indexOf(Math.max(...d.pHigh));
-      const discT = e ? 'IMPORTANT REGULATORY & MEDICAL DISCLAIMER' : 'تنبيه طبي وتنظيمي مهم — إخلاء مسؤولية (Medical Disclaimer)';
-      const discB = e
-        ? 'This report is for home-monitoring informational display only and is NOT a medical evaluation, diagnosis, or treatment plan. NIVO is a secondary companion display only; readings may be subject to sensor lag time or network latency and do not replace primary CGM or blood glucose testing. Always consult your physician before making any insulin or therapy decisions. Reference targets reflect general ADA Standards of Care.'
-        : 'هذا التقرير مُعدّ لأغراض عرض البيانات والمتابعة المنزلية فقط، ولا يُعد تقييماً أو تشخيصاً طبياً ولا يُغني عن استشارة الطبيب المختص. جهاز NIVO (نيڤو) هو شاشة عرض مساعدة ثانوية فقط، وقد تخضع القراءات للفارق الزمني للحساس (Lag Time) أو تأخر الاتصال ولا تحل محل جهاز القياس الرئيسي أو فحص الدم. يجب مراجعة الطبيب المختص وعدم الاعتماد على هذا التقرير لتحديد أو تعديل جرعات الأنسولين. النطاقات المرجعية استرشادية وفق معايير ADA العامة.';
-      const title = e ? `${d.daysWin}-Day Glucose Report` : `تقرير متابعة السكر (${d.daysWin} أيام)`;
+      const title = fmtTpl(S.title, {d: d.daysWin});
+
       const hasPkL = (d.pLow[pkL] || 0) > 0, hasPkH = (d.pHigh[pkH] || 0) > 0;
       const peakPills = [];
-      if (hasPkL) peakPills.push(`<div class="peak" style="background:var(--lb);color:var(--lo)"><span>${e ? `Peak Lows: ${P_EN[pkL]} (${P_HR[pkL]})` : `ذروة الهبوط: ${P_AR[pkL]} (<span class="en">${P_HR[pkL]}</span>)`}</span><span class="en">${d.pLow[pkL]}</span></div>`);
-      if (hasPkH) peakPills.push(`<div class="peak" style="background:var(--hb);color:#9A6507"><span>${e ? `Peak Highs: ${P_EN[pkH]} (${P_HR[pkH]})` : `ذروة الارتفاع: ${P_AR[pkH]} (<span class="en">${P_HR[pkH]}</span>)`}</span><span class="en">${d.pHigh[pkH]}</span></div>`);
-      if (!peakPills.length) peakPills.push(`<div class="peak" style="background:var(--ib);color:var(--em)"><span>${e ? 'No episode clusters' : 'لا توجد بؤر نوبات متكررة'}</span><span class="en">OK</span></div>`);
+      if (hasPkL) peakPills.push(`<div class="peak" style="background:var(--lb);color:var(--lo)"><span>${S.pkLow} ${S.tod[pkL]} (<span class="en">${P_HR[pkL]}</span>)</span><span class="en">${d.pLow[pkL]}</span></div>`);
+      if (hasPkH) peakPills.push(`<div class="peak" style="background:var(--hb);color:#9A6507"><span>${S.pkHigh} ${S.tod[pkH]} (<span class="en">${P_HR[pkH]}</span>)</span><span class="en">${d.pHigh[pkH]}</span></div>`);
+      if (!peakPills.length) peakPills.push(`<div class="peak" style="background:var(--ib);color:var(--em)"><span>${S.noClusters}</span><span class="en">OK</span></div>`);
       const peak = `<div class="peaks">${peakPills.join('')}</div>`;
 
       const epB = (ep) => ep.low
         ? (ep.mg < 54
-          ? `<span class="tp tpvl">${e ? `Very Low <span class="en">&lt;${T.vl}</span>` : `هبوط حاد <span class="en">&lt; ${T.vl}</span>`}</span>`
-          : `<span class="tp tpl">${e ? `Low <span class="en">${T.lo}</span>` : `هبوط <span class="en">${T.lo}</span>`}</span>`)
+          ? `<span class="tp tpvl">${S.vLow} <span class="en">&lt;${T.vl}</span></span>`
+          : `<span class="tp tpl">${S.lowW} <span class="en">${T.lo}</span></span>`)
         : (ep.mg > 250
-          ? `<span class="tp tpvh">${e ? `Very High <span class="en">&gt;${T.vh}</span>` : `ارتفاع شديد <span class="en">&gt; ${T.vh}</span>`}</span>`
-          : `<span class="tp tph">${e ? `High <span class="en">${T.hi}</span>` : `ارتفاع <span class="en">${T.hi}</span>`}</span>`);
+          ? `<span class="tp tpvh">${S.vHigh} <span class="en">&gt;${T.vh}</span></span>`
+          : `<span class="tp tph">${S.highW} <span class="en">${T.hi}</span></span>`);
 
-      // Paginate episodes cleanly across A4 sheets (14 rows on Page 2, up to 22 rows per continuation page)
       const epChunks = [];
       if (d.episodes.length <= 14) {
         epChunks.push(d.episodes);
@@ -593,7 +566,7 @@
         }
       }
       const totalPages = 1 + epChunks.length;
-      const epRowHtml = (ep) => `<tr><td><strong>${e ? WD_EN[ep.w] : WD_AR[ep.w]} <span class="en">${ep.dt}</span></strong></td><td class="en">${ep.tm}</td><td>${epB(ep)}</td><td class="en" style="font-weight:800;color:${ep.low ? 'var(--lo)' : 'var(--hi)'}">${fv(ep.mg)} ${u}</td><td>${dur(ep.dur, e)}</td><td>${e ? P_EN[ep.p] : P_AR[ep.p]}</td></tr>`;
+      const epRowHtml = (ep) => `<tr><td><strong>${S.wd[ep.w]} <span class="en">${ep.dt}</span></strong></td><td class="en">${ep.tm}</td><td>${epB(ep)}</td><td class="en" style="font-weight:800;color:${ep.low ? 'var(--lo)' : 'var(--hi)'}">${fv(ep.mg)} ${u}</td><td>${dur(ep.dur, S)}</td><td>${S.tod[ep.p]}</td></tr>`;
 
       const epPagesHtml = epChunks.map((chunk, ci) => {
         const pageNum = ci + 2;
@@ -602,8 +575,8 @@
         const startIdx = isFirst ? 1 : (14 + (ci - 1) * 20 + 1);
         const endIdx   = startIdx + chunk.length - 1;
         const countTag = epChunks.length > 1
-          ? `${startIdx}–${endIdx} / ${d.episodes.length} ${e ? 'Events' : 'نوبة'}`
-          : `${d.episodes.length} ${e ? 'Events' : 'نوبة'}`;
+          ? `${startIdx}–${endIdx} / ${d.episodes.length} ${S.eventsW}`
+          : `${d.episodes.length} ${S.eventsW}`;
         return `
       <section class="sheet">
         <div class="rhdr">
@@ -611,15 +584,15 @@
           <span class="en" style="font-size:10.5px;color:var(--mu);font-weight:600">${esc(d.range)} • ${T.ir} ${u}</span>
         </div>
         ${isFirst ? `
-        <div class="sh" style="margin-top:0"><h2 class="st"><span class="sbar"></span>${e ? 'Daily Breakdown' : 'ملخص الأيام المسجّلة (Daily Breakdown)'}</h2><span class="stag en">TIR% / Avg ${u}</span></div>
-        <div class="dgrid">${d.days.length ? d.days.map(x => `<div class="dcard"><div style="font-size:10px;font-weight:700">${e ? WD_EN[x.w] : WD_AR[x.w]}</div><div class="en" style="font-size:9px;color:var(--mu)">${x.dt}</div><div class="en" style="font-size:14px;font-weight:800;color:${x.tir >= prof.tirGoal ? 'var(--em)' : x.tir >= (prof.tirGoal - 10) ? 'var(--hi)' : 'var(--lo)'}">${x.tir}%</div><div class="en" style="font-size:9px;color:var(--i2)">Avg ${fv(x.avg)}</div><div class="en" style="font-size:8.5px;font-weight:700;margin-top:3px"><span style="color:var(--lo)">L:${x.low}</span> &nbsp;<span style="color:var(--hi)">H:${x.high}</span></div></div>`).join('') : `<div style="grid-column:1/-1;color:var(--mu);text-align:center;padding:12px">${e ? 'No daily data yet' : 'لا توجد أيام مسجلة بعد'}</div>`}</div>
+        <div class="sh" style="margin-top:0"><h2 class="st"><span class="sbar"></span>${S.dailyTitle}</h2><span class="stag en">TIR% / Avg ${u}</span></div>
+        <div class="dgrid">${d.days.length ? d.days.map(x => `<div class="dcard"><div style="font-size:10px;font-weight:700">${S.wd[x.w]}</div><div class="en" style="font-size:9px;color:var(--mu)">${x.dt}</div><div class="en" style="font-size:14px;font-weight:800;color:${x.tir >= prof.tirGoal ? 'var(--em)' : x.tir >= (prof.tirGoal - 10) ? 'var(--hi)' : 'var(--lo)'}">${x.tir}%</div><div class="en" style="font-size:9px;color:var(--i2)">Avg ${fv(x.avg)}</div><div class="en" style="font-size:8.5px;font-weight:700;margin-top:3px"><span style="color:var(--lo)">L:${x.low}</span> &nbsp;<span style="color:var(--hi)">H:${x.high}</span></div></div>`).join('') : `<div style="grid-column:1/-1;color:var(--mu);text-align:center;padding:12px">${S.noDaily}</div>`}</div>
         ` : ''}
-        <div class="sh" ${isFirst ? '' : 'style="margin-top:0"'}><h2 class="st"><span class="sbar"></span>${isFirst ? (e ? 'Low & High Episodes Log' : 'سجل نوبات الهبوط والارتفاع (Episodes Log)') : (e ? 'Episodes Log (Continued)' : 'تابع سجل نوبات الهبوط والارتفاع')}</h2><span class="stag en">${countTag}</span></div>
-        <table class="et"><thead><tr><th>${e ? 'Date' : 'اليوم'}</th><th>${e ? 'Time' : 'الوقت'}</th><th>${e ? 'Type' : 'التصنيف'}</th><th>${e ? 'Value' : 'القراءة'}</th><th>${e ? 'Duration' : 'المدة'}</th><th>${e ? 'Period' : 'الفترة'}</th></tr></thead>
-        <tbody>${chunk.length ? chunk.map(epRowHtml).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--mu);padding:14px">${e ? 'No low or high episodes recorded in this period' : 'لا توجد نوبات هبوط أو ارتفاع مسجلة في هذه الفترة'}</td></tr>`}</tbody></table>
-        ${isLast ? `<div class="dbox"><div style="font-size:10.5px;font-weight:700;margin-bottom:5px">${e ? 'Notes & Questions for Physician Visit' : 'ملاحظات وأسئلة لمناقشتها مع الطبيب في الزيارة القادمة'}</div><div class="dline"></div><div class="dline"></div><div class="dline"></div></div>` : ''}
-        <div class="disc"><h4>${discT}</h4><p>${discB}</p></div>
-        <div class="foot"><span class="en">NIVO Smart CGM • Non-Diagnostic Companion Display Report</span><span class="en">Page ${pageNum} / ${totalPages}</span></div>
+        <div class="sh" ${isFirst ? '' : 'style="margin-top:0"'}><h2 class="st"><span class="sbar"></span>${isFirst ? S.epLogTitle : S.epLogCont}</h2><span class="stag en">${countTag}</span></div>
+        <table class="et"><thead><tr><th>${S.colDate}</th><th>${S.colTime}</th><th>${S.colType}</th><th>${S.colVal}</th><th>${S.colDur}</th><th>${S.colPer}</th></tr></thead>
+        <tbody>${chunk.length ? chunk.map(epRowHtml).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--mu);padding:14px">${S.noEp}</td></tr>`}</tbody></table>
+        ${isLast ? `<div class="dbox"><div style="font-size:10.5px;font-weight:700;margin-bottom:5px">${S.notesTitle}</div><div class="dline"></div><div class="dline"></div><div class="dline"></div></div>` : ''}
+        <div class="disc"><h4>${S.discT}</h4><p>${S.discB}</p></div>
+        <div class="foot"><span class="en">NIVO Smart CGM • Non-Diagnostic Companion Display Report</span><span class="en">${fmtTpl(S.pageOf, {p:pageNum, t:totalPages})}</span></div>
       </section>`;
       }).join('');
 
@@ -628,54 +601,54 @@
         <header class="hdr">
           <div class="htop">
             <div class="brand">${LOGO}${WD}<div class="bdiv"></div>
-              <div class="htitle"><h1>${title}</h1><p>${e ? 'Ambulatory Glucose Summary • Home Companion Display' : 'ملخص القراءات الأسبوعي • Weekly CGM Summary'}</p></div>
+              <div class="htitle"><h1>${title}</h1><p>${S.subtitle}</p></div>
             </div>
             <div class="hbadge">
-              <span class="pill">${e ? 'Period:' : 'الفترة:'} <span class="en">${esc(d.range)}</span></span>
-              <span style="font-size:10px;color:var(--mu)">${e ? 'Generated:' : 'الإصدار:'} <span class="en">${esc(d.gen)}</span></span>
+              <span class="pill">${S.period} <span class="en">${esc(d.range)}</span></span>
+              <span style="font-size:10px;color:var(--mu)">${S.generated} <span class="en">${esc(d.gen)}</span></span>
             </div>
           </div>
           <div class="patient-banner">
-            <div><span class="mk">${e ? 'Patient & Profile' : 'اسم المريض والفئة'}</span><span class="mv mv-pat">${patName}</span><br><span class="prof-tag">${e ? prof.en : prof.ar}</span></div>
-            <div><span class="mk">${e ? 'Target Range' : 'النطاق المستهدف'}</span><span class="mv en">${T.ir} ${u}</span></div>
-            <div><span class="mk">${e ? 'Sensor Coverage' : 'تغطية القراءات'}</span><span class="mv en">${d.covPct}% (${d.totalPts} pts)</span></div>
-            <div><span class="mk">${e ? 'Data Source' : 'مصدر البيانات'}</span><span class="mv en">${esc(d.source)}</span></div>
+            <div><span class="mk">${S.patProfile}</span><span class="mv mv-pat">${patName}</span><br><span class="prof-tag">${profLabel}</span></div>
+            <div><span class="mk">${S.targetRange}</span><span class="mv en">${T.ir} ${u}</span></div>
+            <div><span class="mk">${S.coverage}</span><span class="mv en">${d.covPct}% (${d.totalPts} pts)</span></div>
+            <div><span class="mk">${S.source}</span><span class="mv en">${esc(d.source)}</span></div>
           </div>
         </header>
-        <div class="sh"><h2 class="st"><span class="sbar"></span>${e ? 'Clinical Summary Metrics' : 'المؤشرات الإحصائية (Clinical Metrics)'}</h2><span class="stag en">${prof.std}</span></div>
+        <div class="sh"><h2 class="st"><span class="sbar"></span>${S.metricsTitle}</h2><span class="stag en">${prof.std}</span></div>
         <div class="kpis">
-          <div class="kpi"><div class="kt"><span>${e ? 'Average' : 'متوسط السكر'}</span><span class="en">AVG</span></div><div class="kv">${d.totalPts ? fv(d.avgMg) : '--'} <span class="ku">${u}</span></div><div class="kf en">Min ${d.minMg ? fv(d.minMg) : '--'} • Max ${d.maxMg ? fv(d.maxMg) : '--'}</div></div>
-          <div class="kpi"><div class="kt"><span>${e ? 'Glucose Mgmt' : 'المؤشر التقديري'}</span><span class="en">GMI</span></div><div class="kv">${d.totalPts ? d.gmiPct.toFixed(1) : '--'}<span class="ku">%</span></div><div class="kf">${e ? 'Est. (14d std)' : 'تقدير (المعيار 14ي)'}</div></div>
-          <div class="kpi"><div class="kt"><span>${e ? 'Variability' : 'التذبذب السكري'}</span><span class="en">CV%</span></div><div class="kv" style="color:${d.cvPct <= 36 ? 'var(--em)' : 'var(--hi)'}">${d.totalPts ? d.cvPct : '--'}<span class="ku">%</span></div><div class="kf">${d.cvPct <= 36 ? (e ? 'Stable (≤36%)' : 'مستقر (<span class="en">≤ 36%</span>)') : (e ? 'High (>36%)' : 'متذبذب (<span class="en">&gt; 36%</span>)')}</div></div>
-          <div class="kpi"><div class="kt"><span>${e ? 'Episodes' : 'نوبات الفترة'}</span><span class="en">LOW / HIGH</span></div><div class="kv"><span style="color:var(--lo)">${d.lowEp}</span> / <span style="color:var(--hi)">${d.highEp}</span></div><div class="kf">${e ? `${d.lowEp} Low • ${d.highEp} High` : `${d.lowEp} هبوط • ${d.highEp} ارتفاع`}</div></div>
+          <div class="kpi"><div class="kt"><span>${S.avg}</span><span class="en">AVG</span></div><div class="kv">${d.totalPts ? fv(d.avgMg) : '--'} <span class="ku">${u}</span></div><div class="kf en">Min ${d.minMg ? fv(d.minMg) : '--'} • Max ${d.maxMg ? fv(d.maxMg) : '--'}</div></div>
+          <div class="kpi"><div class="kt"><span>${S.gmi}</span><span class="en">GMI</span></div><div class="kv">${d.totalPts ? d.gmiPct.toFixed(1) : '--'}<span class="ku">%</span></div><div class="kf">${S.gmiSub}</div></div>
+          <div class="kpi"><div class="kt"><span>${S.cv}</span><span class="en">CV%</span></div><div class="kv" style="color:${d.cvPct <= 36 ? 'var(--em)' : 'var(--hi)'}">${d.totalPts ? d.cvPct : '--'}<span class="ku">%</span></div><div class="kf">${d.cvPct <= 36 ? S.cvOk : S.cvHi}</div></div>
+          <div class="kpi"><div class="kt"><span>${S.episodes}</span><span class="en">LOW / HIGH</span></div><div class="kv"><span style="color:var(--lo)">${d.lowEp}</span> / <span style="color:var(--hi)">${d.highEp}</span></div><div class="kf">${d.lowEp} ${S.lowW} • ${d.highEp} ${S.highW}</div></div>
         </div>
         <div class="card">
-          <div class="sh" style="margin:0 0 3px"><h2 class="st"><span class="sbar"></span>${e ? `Time in Ranges (${prof.std})` : `توزيع الوقت في النطاقات (${prof.std})`}</h2><span class="stag en">TIR ${d.inPct}% | TBR ${tbr}% | TAR ${tar}%</span></div>
+          <div class="sh" style="margin:0 0 3px"><h2 class="st"><span class="sbar"></span>${fmtTpl(S.tirTitle, {std: prof.std})}</h2><span class="stag en">TIR ${d.inPct}% | TBR ${tbr}% | TAR ${tar}%</span></div>
           <div class="tbar" dir="ltr">${d.vLowPct ? `<div class="tseg" style="width:${d.vLowPct}%;background:var(--vl)">${d.vLowPct >= 4 ? d.vLowPct + '%' : ''}</div>` : ''}${d.lowPct ? `<div class="tseg" style="width:${d.lowPct}%;background:var(--lo)">${d.lowPct >= 4 ? d.lowPct + '%' : ''}</div>` : ''}<div class="tseg" style="width:${d.inPct}%;background:var(--in)">${d.inPct ? d.inPct + '%' : ''}</div>${d.highPct ? `<div class="tseg" style="width:${d.highPct}%;background:var(--hi)">${d.highPct >= 5 ? d.highPct + '%' : ''}</div>` : ''}${d.vHighPct ? `<div class="tseg" style="width:${d.vHighPct}%;background:var(--vh)">${d.vHighPct >= 4 ? d.vHighPct + '%' : ''}</div>` : ''}</div>
           <div class="tleg">
-            <div class="ti"><div class="tit"><span style="color:var(--vl)">${e ? 'Very Low' : 'هبوط حاد'}</span><span class="en">${d.vLowPct}%</span></div><span class="tir">&lt; ${T.vl} ${u}</span><span class="tig en">${prof.gVl}</span></div>
-            <div class="ti"><div class="tit"><span style="color:var(--lo)">${e ? 'Low (TBR)' : 'هبوط'}</span><span class="en">${d.lowPct}%</span></div><span class="tir">${T.lo} ${u}</span><span class="tig en">${prof.gLo}</span></div>
-            <div class="ti" style="background:var(--ib);border-color:var(--mb)"><div class="tit"><span style="color:var(--in)">${e ? 'In Range' : 'في النطاق'}</span><span class="en">${d.inPct}%</span></div><span class="tir">${T.ir} ${u}</span><span class="tig en">${prof.gIn}</span></div>
-            <div class="ti"><div class="tit"><span style="color:var(--hi)">${e ? 'High (TAR)' : 'ارتفاع'}</span><span class="en">${d.highPct}%</span></div><span class="tir">${T.hi} ${u}</span><span class="tig en">${prof.gHi}</span></div>
-            <div class="ti"><div class="tit"><span style="color:var(--vh)">${e ? 'Very High' : 'ارتفاع شديد'}</span><span class="en">${d.vHighPct}%</span></div><span class="tir">&gt; ${T.vh} ${u}</span><span class="tig en">${prof.gVh}</span></div>
+            <div class="ti"><div class="tit"><span style="color:var(--vl)">${S.vLow}</span><span class="en">${d.vLowPct}%</span></div><span class="tir">&lt; ${T.vl} ${u}</span><span class="tig en">${prof.gVl}</span></div>
+            <div class="ti"><div class="tit"><span style="color:var(--lo)">${S.lowTbr}</span><span class="en">${d.lowPct}%</span></div><span class="tir">${T.lo} ${u}</span><span class="tig en">${prof.gLo}</span></div>
+            <div class="ti" style="background:var(--ib);border-color:var(--mb)"><div class="tit"><span style="color:var(--in)">${S.inRange}</span><span class="en">${d.inPct}%</span></div><span class="tir">${T.ir} ${u}</span><span class="tig en">${prof.gIn}</span></div>
+            <div class="ti"><div class="tit"><span style="color:var(--hi)">${S.highTar}</span><span class="en">${d.highPct}%</span></div><span class="tir">${T.hi} ${u}</span><span class="tig en">${prof.gHi}</span></div>
+            <div class="ti"><div class="tit"><span style="color:var(--vh)">${S.vHigh}</span><span class="en">${d.vHighPct}%</span></div><span class="tir">&gt; ${T.vh} ${u}</span><span class="tig en">${prof.gVh}</span></div>
           </div>
         </div>
         <div class="cols">
-          <div class="card" style="margin:0"><div class="sh" style="margin:0 0 4px"><h2 class="st" style="font-size:11.5px"><span class="sbar"></span>${e ? '24-Hour Glucose Profile' : 'الملف اليومي للسكر (24h AGP)'}</h2></div>${svgAgp(d, e, T)}</div>
-          <div class="card" style="margin:0"><div class="sh" style="margin:0 0 6px"><h2 class="st" style="font-size:11.5px"><span class="sbar"></span>${e ? 'By Time of Day' : 'حسب وقت اليوم'}</h2><span style="font-size:9px;color:var(--mu)">● ${e ? 'Low / High' : 'هبوط / ارتفاع'}</span></div>
+          <div class="card" style="margin:0"><div class="sh" style="margin:0 0 4px"><h2 class="st" style="font-size:11.5px"><span class="sbar"></span>${S.agpTitle}</h2></div>${svgAgp(d, S, T)}</div>
+          <div class="card" style="margin:0"><div class="sh" style="margin:0 0 6px"><h2 class="st" style="font-size:11.5px"><span class="sbar"></span>${S.todTitle}</h2><span style="font-size:9px;color:var(--mu)">● ${S.lowHigh}</span></div>
             ${[0,1,2,3].map(i => {
               const l = d.pLow[i] || 0, h = d.pHigh[i] || 0, tot = l + h;
               const fw = tot ? Math.max(12, Math.round(tot / mxP * 100)) : 0;
               const lw = tot ? Math.round(l / tot * fw) : 0, hw = Math.max(0, fw - lw);
-              return `<div class="trow"><div style="font-size:10.5px;font-weight:600;line-height:1.15">${e ? P_EN[i] : P_AR[i]}<br><span class="en" style="font-size:9px;color:var(--mu)">${P_HR[i]}</span></div><div class="ttr" dir="ltr">${lw ? `<div style="width:${lw}%;background:var(--lo)"></div>` : ''}${hw ? `<div style="width:${hw}%;background:var(--hi)"></div>` : ''}</div><div class="en" style="font-size:10px;font-weight:700;text-align:end">${l} / ${h}</div></div>`;
+              return `<div class="trow"><div style="font-size:10.5px;font-weight:600;line-height:1.15">${S.tod[i]}<br><span class="en" style="font-size:9px;color:var(--mu)">${P_HR[i]}</span></div><div class="ttr" dir="ltr">${lw ? `<div style="width:${lw}%;background:var(--lo)"></div>` : ''}${hw ? `<div style="width:${hw}%;background:var(--hi)"></div>` : ''}</div><div class="en" style="font-size:10px;font-weight:700;text-align:end">${l} / ${h}</div></div>`;
             }).join('')}
             ${peak}
           </div>
         </div>
-        <div class="sh"><h2 class="st"><span class="sbar"></span>${e ? 'Automated Pattern Insights' : 'قاعدة تحليل الأنماط والملاحظات التوعوية'}</h2><span class="stag en">${ins.length} ${e ? 'Matched' : 'حالات'}</span></div>
+        <div class="sh"><h2 class="st"><span class="sbar"></span>${S.insTitle}</h2><span class="stag en">${ins.length} ${S.matched}</span></div>
         <div class="insg">${ins.map(x => `<div class="ins ${x.s}"><div class="ih"><strong style="font-size:11px">${x.t}</strong><span class="ibadge">${x.b}</span></div><p class="ibody">${x.p}</p></div>`).join('')}</div>
-        <div class="disc"><h4>${discT}</h4><p>${discB}</p></div>
-        <div class="foot"><span class="en">NIVO Smart CGM • ${patName}</span><span class="en">Page 1 / ${totalPages}</span></div>
+        <div class="disc"><h4>${S.discT}</h4><p>${S.discB}</p></div>
+        <div class="foot"><span class="en">NIVO Smart CGM • ${patName}</span><span class="en">${fmtTpl(S.pageOf, {p:1, t:totalPages})}</span></div>
       </section>
       ${epPagesHtml}`;
     }
@@ -684,7 +657,7 @@
       const parsed = decodeHash(window.location.hash);
       if (parsed) {
         try { sessionStorage.setItem('nivo_last_hash', window.location.hash); } catch (_) {}
-        D = parsed; L = D.lang || 'bi'; U = D.unit || 'mg';
+        D = parsed; L = normLang(D.lang); U = D.unit || 'mg';
         applyDeviceConfig();
       }
     });
